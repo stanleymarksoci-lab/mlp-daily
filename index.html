@@ -5,20 +5,20 @@
 header{position:relative;overflow:hidden;background:linear-gradient(120deg,#ff8fc7,#ffb3d9 45%,#c4b5fd);border-radius:26px;padding:24px;color:#fff;box-shadow:0 14px 34px rgba(214,51,132,.26)}
 .head{display:flex;gap:16px;align-items:center}header img{width:82px;height:82px;border-radius:50%;object-fit:cover;border:4px solid #fff;flex:none;background:#fff}
 h1{margin:0;font-size:29px;letter-spacing:2px}header p{margin:6px 0 0;line-height:1.65}
-.bar{position:sticky;top:0;z-index:9;background:rgba(253,242,248,.94);backdrop-filter:blur(8px);padding:10px 0;border-bottom:1px solid #ffd6ea}
+.bar{position:sticky;top:0;z-index:9;background:#fdf2f8;backdrop-filter:blur(8px);padding:10px 0;border-bottom:1px solid #ffd6ea}
 .row{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin:5px 0}
 button{border:1px solid #ffd6ea;background:#fff;color:#b8327d;border-radius:999px;padding:6px 13px;font-size:13.5px;cursor:pointer;transition:.15s}
 button:hover{transform:translateY(-1px)}button.on{background:#d63384;color:#fff;border-color:#d63384}
 .more{color:#8a6d84;border-style:dashed}
 .card{background:rgba(255,255,255,.96);border:1px solid #ffd6ea;border-radius:18px;padding:18px 20px;margin:14px 0;box-shadow:0 5px 18px rgba(214,51,132,.07)}
-.lead{display:grid;grid-template-columns:1.15fr 1fr;gap:18px}.lead img{width:100%;height:100%;min-height:210px;object-fit:cover;border-radius:14px}
+.lead{display:grid;grid-template-columns:1.15fr 1fr;gap:18px}.lead img{width:100%;height:100%;min-height:210px;object-fit:contain;background:#fff0f7;border-radius:14px}
 h2{margin:4px 0 8px;font-size:23px;line-height:1.45}.date{color:#a07a95;font-size:13px}
 .tag{display:inline-block;background:#ffe3f1;color:#d63384;border-radius:999px;padding:2px 10px;font-size:12px}
 .sum{color:#6b5566;line-height:1.75;margin:8px 0}a{color:#d63384;text-decoration:none;font-weight:600}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .item{display:flex;gap:12px}.item img{width:104px;height:80px;object-fit:cover;border-radius:12px;flex:none;background:#ffe3f1}
 .item b{font-size:15.5px;line-height:1.5;display:block;margin-top:5px}
-.item .sum{font-size:13.5px;line-height:1.65;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.item .sum{font-size:14.5px;color:#5b4756;line-height:1.65;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 details{margin-top:6px}summary{cursor:pointer;color:#d63384;font-size:13px}
 footer{text-align:center;color:#a07a95;font-size:13px;margin-top:28px}
 @media(max-width:640px){.lead,.grid{grid-template-columns:1fr}.head{flex-direction:column;text-align:center}h1{font-size:25px}.lead img{min-height:180px}}
@@ -28,7 +28,7 @@ footer{text-align:center;color:#a07a95;font-size:13px;margin-top:28px}
 <main id="app">加载中…</main><footer>乔伊的口袋 · 友谊就是魔法</footer>
 <script>
 let DATA,curIssue=0,curTag='全部',expanded=false,dense=false;addEventListener('scroll',()=>{const h=document.documentElement;document.getElementById('prog').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'})
-const PRESET=['全部','官方动画','官方漫画','官方玩具','联动活动·国内','联动活动·国外','线下马展·国内','线下马展·国外','社区资讯','同人漫画','同人绘画','同人文','同人游戏'];
+const PRESET=['全部','官方动画','官方漫画·国外','官方漫画·国内','官方玩具','联动活动·国内','联动活动·国外','线下马展·国内','线下马展·国外','社区资讯·国内','社区资讯·国外','同人漫画·国内','同人漫画·国外','同人绘画·国内','同人绘画·国外','同人文','同人游戏'];
 function render(){
  const all=DATA.issues.flatMap(x=>x.items);
  const tags=PRESET.filter(t=>t==='全部'||all.some(x=>x.category===t));
@@ -41,7 +41,7 @@ function render(){
  const items=curTag==='全部'?i.items:all.filter(x=>x.category===curTag);
  const lead=items[0], rest=items.slice(1);
  const toc=curTag==='全部'?`<section class="card"><b>今日要点</b><ol style="margin:8px 0 0;padding-left:20px;line-height:1.9">${items.map((x,n)=>`<li><a href="#item${n}">${x.title}</a> <span class="tag">${x.category}</span></li>`).join('')}</ol></section>`:'';
- const card=(x,n)=>`<article class="card item" id="item${n+1}">${x.image?`<img src="${x.image}" loading="lazy" alt="">`:''}<div><span class="tag">${x.category}</span><b>${x.title}</b><p class="sum">${x.summary}</p><a href="${x.url}" target="_blank" rel="noopener">🔗 ${x.source||'来源'}</a></div></article>`;
+ const card=(x,n)=>`<article class="card item" id="item${n+1}">${x.image?`<img src="${x.image}" loading="lazy" alt="${x.title}">`:`<img src="pinkie.jpg" loading="lazy" alt="${x.title}" style="object-fit:cover;opacity:.85">`}<div><span class="tag">${x.category}</span><b>${x.title}</b><p class="sum">${x.summary}</p><a href="${x.url}" target="_blank" rel="noopener">🔗 ${x.source||'来源'}</a></div></article>`;
  document.getElementById('app').innerHTML=
   (curTag==='全部'?`<section class="card"><div class="date">第 ${i.no} 期 · ${i.date}</div><h2>${i.headline||''}</h2><p class="sum">${i.intro||''}</p></section>`:`<section class="card"><h2>${curTag}</h2><div class="date">共 ${items.length} 条 · 跨期查阅</div></section>`)+
   (lead?`<section class="card lead">${lead.image?`<img src="${lead.image}" alt="">`:''}<div><span class="tag">${lead.category}</span><h2>${lead.title}</h2><p class="sum">${lead.summary}</p><a href="${lead.url}" target="_blank" rel="noopener">🔗 ${lead.source||'来源'}</a></div></section>`:'<section class="card">暂无此类消息。</section>')+
