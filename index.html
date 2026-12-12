@@ -33,7 +33,7 @@ a{color:var(--deep);text-decoration:none;font-weight:600}
 .item img{width:104px;height:80px;object-fit:cover;border-radius:12px;flex:none;background:var(--soft)}
 .item b{font-size:15.5px;line-height:1.5;display:block;margin-top:5px}
 .item .sum{font-size:14.5px;line-height:1.65;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
-.toc{margin:8px 0 0;padding-left:20px;line-height:1.8;display:grid;grid-template-columns:1fr 1fr;gap:2px 24px}
+body.dense .item img{display:none}body.dense .item{padding:10px 14px}body.dense .card{margin:8px 0}.star{border:none;background:none;font-size:17px;cursor:pointer;color:var(--deep);padding:0 2px}.toc{margin:8px 0 0;padding-left:20px;line-height:1.8;display:grid;grid-template-columns:1fr 1fr;gap:2px 24px}
 .toc a{color:var(--ink);font-weight:500}
 .arch{display:flex;gap:14px;align-items:center;cursor:pointer}
 .arch:hover{border-color:var(--pink)}
@@ -54,6 +54,31 @@ footer{text-align:center;color:var(--mut);font-size:13px;margin-top:28px}
  .row::-webkit-scrollbar{display:none}.row button{flex:none;min-height:36px}
  .toc{grid-template-columns:1fr}.arch img{display:none}.lead img{max-height:220px}
 }
+
+/* polish */
+.card{border-radius:20px}
+.lead h2{font-size:25px}
+.item b{font-size:16px}
+.tag{font-weight:700;letter-spacing:.5px}
+.tab{border-radius:16px;box-shadow:0 3px 10px rgba(214,51,132,.08)}
+.fab{backdrop-filter:blur(6px)}
+header{position:relative;overflow:hidden}
+header:after{content:"🎈";position:absolute;right:18px;bottom:8px;font-size:26px;opacity:.85}
+.stats div{background:var(--soft);border-radius:14px;padding:12px 4px}
+.arch{transition:.15s}.arch:hover{transform:translateY(-1px)}
+button.chip{transition:.15s}button.chip:hover{transform:translateY(-1px)}
+.item img,.lead img{box-shadow:0 4px 14px rgba(0,0,0,.08)}
+
+.item{align-items:flex-start}
+.item>div{flex:1;min-width:0}
+.item img{width:120px;height:90px}
+@media(max-width:640px){.item img{width:96px;height:74px}}
+
+/* space-align */
+body{background-image:radial-gradient(#ffd6ea 1.5px,transparent 1.5px),radial-gradient(#e9d5ff 1.5px,transparent 1.5px);background-position:0 0,13px 13px}
+body.dark{background-image:radial-gradient(#3a2440 1.5px,transparent 1.5px),radial-gradient(#2c1e33 1.5px,transparent 1.5px)}
+.bubble{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 16px;margin:14px 0;position:relative}
+.bubble:before{content:"🎈 碧琪播报";display:block;font-weight:800;color:var(--deep);margin-bottom:4px}
 </style></head><body>
 <div id="prog"></div>
 <header><div class="head"><img src="pinkie.jpg" alt="Pinkie Pie">
@@ -71,19 +96,19 @@ footer{text-align:center;color:var(--mut);font-size:13px;margin-top:28px}
 <footer>乔伊的口袋 · 友谊就是魔法 · 愿友谊常伴左右，明日再会。</footer>
 <div id="fabs">
 <button class="fab" id="fabTheme" onclick="toggleTheme()" title="暗色 / 浅色">🌙</button>
-<button class="fab" onclick="dense=!dense;render()" title="快读 / 图文">☰</button>
+<button class="fab" id="fabDense" onclick="dense=!dense;document.body.classList.toggle('dense',dense);this.textContent=dense?'🖼':'☰';render()" title="快读 / 图文">☰</button>
 <button class="fab" id="top" onclick="scrollTo({top:0,behavior:'smooth'})" title="回顶部" style="display:none">↑</button>
 </div>
 <script>
-let DATA,view='daily',curIssue=0,curTag='全部',dense=false;
+let query='';let stars=new Set(JSON.parse(localStorage.getItem('mlp-stars')||'[]'));function toggleStar(u,el){stars.has(u)?stars.delete(u):stars.add(u);localStorage.setItem('mlp-stars',JSON.stringify([...stars]));el.textContent=stars.has(u)?'⭐':'☆'} let DATA,view='daily',curIssue=0,curTag='全部',dense=false;
 const PRESET=['全部','官方动画','官方漫画·国内','官方漫画·国外','官方玩具','联动活动·国内','联动活动·国外','线下马展·国内','线下马展·国外','社区资讯·国内','社区资讯·国外','同人漫画·国内','同人漫画·国外','同人绘画·国内','同人绘画·国外','同人文','同人游戏'];
 function toggleTheme(){document.body.classList.toggle('dark');const d=document.body.classList.contains('dark');document.getElementById('fabTheme').textContent=d?'☀️':'🌙';try{localStorage.setItem('mlp-theme',d?'dark':'light')}catch(e){}}
 try{if(localStorage.getItem('mlp-theme')==='dark'){document.body.classList.add('dark');addEventListener('DOMContentLoaded',()=>document.getElementById('fabTheme').textContent='☀️')}}catch(e){}
 addEventListener('scroll',()=>{const h=document.documentElement;document.getElementById('prog').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';document.getElementById('top').style.display=h.scrollTop>600?'flex':'none'});
 function go(v){view=v;render();scrollTo({top:0})}
 const esc=s=>(s||'').replace(/</g,'&lt;');
-function itemCard(x,n){return `<article class="card item" id="item${n}">${x.image?`<img src="${x.image}" loading="lazy" alt="">`:`<img src="pinkie.jpg" loading="lazy" alt="暂无配图" style="opacity:.55;filter:saturate(.6)">`}<div><span class="tag">${esc(x.category)}</span><b><a href="${x.url}" target="_blank" rel="noopener" style="color:inherit">${esc(x.title)}</a></b><p class="sum">${esc(x.summary)}</p><a href="${x.url}" target="_blank" rel="noopener">原文 · ${esc(x.source||'来源')} ↗</a></div></article>`}
-function leadCard(x){return `<section class="card lead">${x.image?`<img src="${x.image}" alt="">`:''}<div><span class="tag">${esc(x.category)}</span><h2><a href="${x.url}" target="_blank" rel="noopener" style="color:inherit">${esc(x.title)}</a></h2><p class="sum">${esc(x.summary)}</p><a href="${x.url}" target="_blank" rel="noopener">原文 · ${esc(x.source||'来源')} ↗</a></div></section>`}
+function itemCard(x,n){return `<article class="card item" id="item${n}">${x.image?`<img src="${x.image}" loading="lazy" alt="">`:''}<div><span class="tag">${esc(x.category)}</span> <button class="star" onclick="toggleStar('${x.url}',this)">${stars.has(x.url)?'⭐':'☆'}</button><b><a href="${x.url}" target="_blank" rel="noopener" style="color:inherit">${esc(x.title)}</a></b><p class="sum">${esc(x.summary)}</p><a href="${x.url}" target="_blank" rel="noopener">跳转查询 ↗</a></div></article>`}
+function leadCard(x){return `<section class="card lead">${x.image?`<img src="${x.image}" alt="">`:''}<div><span class="tag">${esc(x.category)}</span><h2><a href="${x.url}" target="_blank" rel="noopener" style="color:inherit">${esc(x.title)}</a></h2><p class="sum">${esc(x.summary)}</p><a href="${x.url}" target="_blank" rel="noopener">跳转查询 ↗</a></div></section>`}
 function render(){
  document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.dataset.v===view));
  const all=DATA.issues.flatMap(x=>x.items.map(it=>({...it,issue:x.no,date:x.date})));
@@ -91,14 +116,14 @@ function render(){
  if(view==='daily'){
   sub.innerHTML=DATA.issues.map((x,n)=>`<button class="chip ${n===curIssue?'on':''}" onclick="curIssue=${n};render()">第 ${x.no} 期 · ${x.date.slice(5)}</button>`).join('');
   const i=DATA.issues[curIssue],items=i.items;
-  app.innerHTML=`<section class="card"><div class="date">第 ${i.no} 期 · ${i.date}${curIssue===0?' · 最新一期':''}</div><h2>${esc(i.headline)}</h2><p class="sum">${esc(i.intro)}</p></section>`
-   +leadCard(items[0])
+  app.innerHTML=`<section class="bubble"><div class="date">第 ${i.no} 期 · ${i.date}${curIssue===0?' · 最新一期':''}</div><h2>${esc(i.headline)}</h2><p class="sum">${esc(i.intro)}</p></section>`
+   +(items[0]?leadCard(items[0]):'')
    +`<section class="card"><b>🎈 今日要点</b><ol class="toc">${items.map((x,n)=>`<li><a href="#item${n}">${esc(x.title)}</a></li>`).join('')}</ol></section>`
    +`<div class="${dense?'':'grid'}">${items.slice(1).map((x,n)=>itemCard(x,n+1)).join('')}</div>`;
  }else if(view==='cats'){
   const tags=PRESET.filter(t=>t==='全部'||all.some(x=>x.category===t));
-  sub.innerHTML=tags.map(t=>`<button class="chip ${t===curTag?'on':''}" onclick="curTag='${t}';render()">${t}</button>`).join('');
-  const items=curTag==='全部'?all:all.filter(x=>x.category===curTag);
+  sub.innerHTML=`<input id="q" placeholder="🔍 搜往期消息" value="${query}" oninput="query=this.value;render()" style="border:1px solid var(--line);border-radius:999px;padding:7px 14px;background:var(--card);color:var(--ink);font-size:14px">`+tags.map(t=>`<button class="chip ${t===curTag?'on':''}" onclick="curTag='${t}';render()">${t}</button>`).join('');
+  let items=curTag==='全部'?all:all.filter(x=>x.category===curTag); if(query)items=items.filter(x=>(x.title+x.summary).includes(query));
   app.innerHTML=`<section class="card"><h2>🏷 ${curTag}</h2><div class="date">共 ${items.length} 条 · 跨期查阅</div></section>`
    +(items.length?leadCard(items[0])+`<div class="${dense?'':'grid'}">${items.slice(1).map((x,n)=>itemCard(x,n+1)).join('')}</div>`:'<section class="card">暂无此类消息。</section>');
  }else{
