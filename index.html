@@ -1,0 +1,6 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MLP 每日新闻 · 乔伊的口袋</title>
+<style>body{font-family:system-ui,sans-serif;max-width:760px;margin:0 auto;padding:24px;background:#fdf6fb;color:#333}h1{color:#d63384}.issue{background:#fff;border-radius:16px;padding:20px;margin:16px 0;box-shadow:0 2px 12px rgba(0,0,0,.06)}.tag{display:inline-block;background:#ffe3f1;color:#d63384;border-radius:8px;padding:2px 8px;font-size:12px;margin-right:6px}a{color:#d63384;text-decoration:none}li{margin:10px 0;line-height:1.6}</style></head>
+<body><h1>🦄 MLP 每日新闻</h1><p>My Little Pony 官方 · 社区 · 同人，每日一期。</p><div id="app">加载中…</div>
+<script>fetch('data.json?t='+Date.now()).then(r=>r.json()).then(d=>{document.getElementById('app').innerHTML=d.issues.map(i=>`<div class="issue"><h2>第 ${i.no} 期 · ${i.date}</h2><ul>`+i.items.map(x=>`<li><span class="tag">${x.category}</span><b>${x.title}</b><br>${x.summary} <a href="${x.url}" target="_blank" rel="noopener">🔗 来源</a></li>`).join('')+'</ul></div>').join('')||'暂无内容'}).catch(()=>document.getElementById('app').textContent='暂无内容')</script>
+</body></html>
