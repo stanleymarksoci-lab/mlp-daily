@@ -20,12 +20,14 @@ nav{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}nav button{border:1px soli
 </style></head><body>
 <header><div class="head"><img src="pinkie.jpg" alt="Pinkie Pie"><div><h1>MLP 每日新闻</h1><p>小马镇的风，吹来远方的消息。<br>官方、社区与同人，一日一期，慢慢读。</p></div></div>
 <div class="bubble">碧琪播报：新的一天，新的派对！先看看小马们今天又带来了什么好消息吧 🎈</div></header>
-<nav id="nav"></nav><div id="app">加载中…</div><footer>乔伊的口袋 · 友谊就是魔法</footer>
+<section class="issue" id="archive"></section><nav id="nav"></nav><div id="app">加载中…</div><footer>乔伊的口袋 · 友谊就是魔法</footer>
 <script>
 let DATA=null,curIssue=0,curTag='全部';
 function render(){
  const i=DATA.issues[curIssue]; if(!i){document.getElementById('app').textContent='暂无内容';return}
  const tags=['全部',...new Set(i.items.map(x=>x.category))];
+ const byMonth={}; DATA.issues.forEach((x,n)=>{const m=x.date.slice(0,7);(byMonth[m]=byMonth[m]||[]).push([x,n])});
+ document.getElementById('archive').innerHTML='<h2>档案馆</h2><div class="date">共 '+DATA.issues.length+' 期 · 按年月归档</div>'+Object.keys(byMonth).sort().reverse().map(m=>'<p class="sum"><b>'+m+'</b><br>'+byMonth[m].map(([x,n])=>`<a href="#" onclick="curIssue=${n};curTag='全部';render();return false">第 ${x.no} 期 · ${x.date} · ${x.headline||''}</a>`).join('<br>')+'</p>').join('');
  document.getElementById('nav').innerHTML=
   DATA.issues.map((x,n)=>`<button class="${n===curIssue?'on':''}" onclick="curIssue=${n};curTag='全部';render()">第 ${x.no} 期</button>`).join('')+
   '<span style="flex-basis:100%"></span>'+
