@@ -44,12 +44,17 @@ body.dark .date{color:#b08aa8}body.dark .toc a{color:#e8bcd6}
 body.dark .lead img{background:#241626}
 body.dark footer{color:#b08aa8}
 @media(max-width:640px){body{padding:12px 10px 44px}.lead,.grid{grid-template-columns:1fr}.head{flex-direction:row;text-align:left;gap:12px;flex-wrap:wrap}header{padding:18px 16px}header img{width:56px;height:56px;border-width:3px}h1{font-size:24px}h2{font-size:20px}.card{padding:14px 15px}.item img{width:84px;height:68px}.item b{font-size:15px}button{padding:8px 14px;font-size:14px;min-height:38px}.bar{margin:0 -10px;padding:8px 10px}.row{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}.row::-webkit-scrollbar{display:none}.row button{flex:none}.lead img{max-height:220px}}
+
+#fabs{position:fixed;right:14px;bottom:20px;z-index:60;display:flex;flex-direction:column;gap:10px}
+.fab{width:46px;height:46px;border-radius:50%;font-size:19px;padding:0;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(214,51,132,.28);background:#fff}
+body.dark .fab{background:#2a1b2e}
+@media(max-width:640px){.head{flex-wrap:nowrap}header p{font-size:13.5px}.mastmeta{display:none}}
 </style></head><body>
 <header><div class="head"><img src="pinkie.jpg" alt="Pinkie Pie"><div><h1>MLP 每日新闻</h1><p>小马镇的风，吹来远方的消息。官方、社区与同人，一日一期，慢慢读。</p></div><div class="mastmeta" id="mastmeta">最新一期<br>加载中</div></div></header>
 <div id="prog" style="position:fixed;top:0;left:0;height:3px;background:#d63384;width:0;z-index:99"></div><div class="bar"><div class="row" id="issues"></div><div class="row" id="tags"></div></div>
-<button id="top" onclick="window.scrollTo({top:0,behavior:'smooth'})" style="position:fixed;right:16px;bottom:22px;z-index:50;display:none;padding:10px 14px;box-shadow:0 6px 18px rgba(214,51,132,.25)">↑ 顶部</button><main id="app">加载中…</main><footer>乔伊的口袋 · 友谊就是魔法</footer>
+<main id="app">加载中…</main><footer>乔伊的口袋 · 友谊就是魔法</footer>
 <script>
-function toggleTheme(){document.body.classList.toggle('dark');try{localStorage.setItem('mlp-theme',document.body.classList.contains('dark')?'dark':'light')}catch(e){}render()} try{if(localStorage.getItem('mlp-theme')==='dark')document.body.classList.add('dark')}catch(e){} let DATA,curIssue=0,curTag='全部',expanded=false,dense=false;addEventListener('scroll',()=>{const h=document.documentElement;document.getElementById('prog').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';document.getElementById('top').style.display=h.scrollTop>600?'block':'none'})
+function toggleTheme(){document.body.classList.toggle('dark');document.getElementById('fabTheme').textContent=document.body.classList.contains('dark')?'☀️':'🌙';try{localStorage.setItem('mlp-theme',document.body.classList.contains('dark')?'dark':'light')}catch(e){}render()} try{if(localStorage.getItem('mlp-theme')==='dark'){document.body.classList.add('dark');addEventListener('DOMContentLoaded',()=>document.getElementById('fabTheme').textContent='☀️')}}catch(e){} let DATA,curIssue=0,curTag='全部',expanded=false,dense=false;addEventListener('scroll',()=>{const h=document.documentElement;document.getElementById('prog').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';document.getElementById('top').style.display=h.scrollTop>600?'block':'none'})
 const PRESET=['全部','官方动画','官方漫画·国外','官方漫画·国内','官方玩具','联动活动·国内','联动活动·国外','线下马展·国内','线下马展·国外','社区资讯·国内','社区资讯·国外','同人漫画·国内','同人漫画·国外','同人绘画·国内','同人绘画·国外','同人文','同人游戏'];
 function render(){
  const all=DATA.issues.flatMap(x=>x.items);
@@ -72,4 +77,11 @@ function render(){
   (()=>{let last='';return DATA.issues.map((x,n)=>{const ym=(x.date||'').slice(0,7);const h=ym!==last?`<h3 style="margin:16px 0 4px;color:#b8327d">${ym.replace('-',' 年 ')} 月</h3>`:'';last=ym;return h+`<p class="sum"><a href="#" onclick="curIssue=${n};curTag='全部';render();window.scrollTo({top:0,behavior:'smooth'});return false">第 ${x.no} 期 · ${x.date} · ${x.headline||''}</a></p>`}).join('')})()+'</section>';
 }
 fetch('data.json?t='+Date.now()).then(r=>r.json()).then(d=>{DATA=d;const l=d.issues[0];if(l)document.getElementById('mastmeta').innerHTML='最新一期 · 第 '+l.no+' 期<br>'+l.date+'<br>共 '+l.items.length+' 条';render()});
-</script></body></html>
+</script>
+<div id="fabs">
+<button class="fab" id="fabTheme" onclick="toggleTheme()" title="暗色/浅色">🌙</button>
+<button class="fab" onclick="dense=!dense;render()" title="快读/图文">☰</button>
+<button class="fab" onclick="document.getElementById('archive').scrollIntoView({behavior:'smooth'})" title="档案馆">🗂</button>
+<button class="fab" id="top" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="回顶部" style="display:none">↑</button>
+</div>
+</body></html>
