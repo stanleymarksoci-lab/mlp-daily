@@ -47,16 +47,16 @@ body.dark footer{color:#b08aa8}
 </style></head><body>
 <header><div class="head"><img src="pinkie.jpg" alt="Pinkie Pie"><div><h1>MLP 每日新闻</h1><p>小马镇的风，吹来远方的消息。官方、社区与同人，一日一期，慢慢读。</p></div><div class="mastmeta" id="mastmeta">最新一期<br>加载中</div></div></header>
 <div id="prog" style="position:fixed;top:0;left:0;height:3px;background:#d63384;width:0;z-index:99"></div><div class="bar"><div class="row" id="issues"></div><div class="row" id="tags"></div></div>
-<main id="app">加载中…</main><footer>乔伊的口袋 · 友谊就是魔法</footer>
+<button id="top" onclick="window.scrollTo({top:0,behavior:'smooth'})" style="position:fixed;right:16px;bottom:22px;z-index:50;display:none;padding:10px 14px;box-shadow:0 6px 18px rgba(214,51,132,.25)">↑ 顶部</button><main id="app">加载中…</main><footer>乔伊的口袋 · 友谊就是魔法</footer>
 <script>
-function toggleTheme(){document.body.classList.toggle('dark');try{localStorage.setItem('mlp-theme',document.body.classList.contains('dark')?'dark':'light')}catch(e){}render()} try{if(localStorage.getItem('mlp-theme')==='dark')document.body.classList.add('dark')}catch(e){} let DATA,curIssue=0,curTag='全部',expanded=false,dense=false;addEventListener('scroll',()=>{const h=document.documentElement;document.getElementById('prog').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'})
+function toggleTheme(){document.body.classList.toggle('dark');try{localStorage.setItem('mlp-theme',document.body.classList.contains('dark')?'dark':'light')}catch(e){}render()} try{if(localStorage.getItem('mlp-theme')==='dark')document.body.classList.add('dark')}catch(e){} let DATA,curIssue=0,curTag='全部',expanded=false,dense=false;addEventListener('scroll',()=>{const h=document.documentElement;document.getElementById('prog').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';document.getElementById('top').style.display=h.scrollTop>600?'block':'none'})
 const PRESET=['全部','官方动画','官方漫画·国外','官方漫画·国内','官方玩具','联动活动·国内','联动活动·国外','线下马展·国内','线下马展·国外','社区资讯·国内','社区资讯·国外','同人漫画·国内','同人漫画·国外','同人绘画·国内','同人绘画·国外','同人文','同人游戏'];
 function render(){
  const all=DATA.issues.flatMap(x=>x.items);
  const tags=PRESET.filter(t=>t==='全部'||all.some(x=>x.category===t));
  const shown=tags;
  document.getElementById('issues').innerHTML=DATA.issues.map((x,n)=>`<button class="${n===curIssue?'on':''}" onclick="curIssue=${n};curTag='全部';render()">第 ${x.no} 期</button>`).join('')+
-  `<button class="more" onclick="document.getElementById('archive').scrollIntoView({behavior:'smooth'})">档案馆</button><button class="more" onclick="dense=!dense;render()">${dense?'图文':'快读'}</button>`;
+  `<button class="more" onclick="document.getElementById('archive').scrollIntoView({behavior:'smooth'})">档案馆</button><button class="more" onclick="dense=!dense;render()">${dense?'图文':'快读'}</button><button class="more" onclick="toggleTheme()">${document.body.classList.contains('dark')?'浅色':'暗色'}</button>`;
  document.getElementById('tags').innerHTML=shown.map(t=>`<button class="${t===curTag?'on':''}" onclick="curTag='${t}';render()">${t}</button>`).join('')+
   '';
  const i=DATA.issues[curIssue];
