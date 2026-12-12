@@ -11,14 +11,14 @@ button{border:1px solid #ffd6ea;background:#fff;color:#b8327d;border-radius:999p
 button:hover{transform:translateY(-1px)}button.on{background:#d63384;color:#fff;border-color:#d63384}
 .more{color:#8a6d84;border-style:dashed}
 .card{background:rgba(255,255,255,.96);border:1px solid #ffd6ea;border-radius:18px;padding:18px 20px;margin:14px 0;box-shadow:0 5px 18px rgba(214,51,132,.07)}
-.lead{display:grid;grid-template-columns:1.15fr 1fr;gap:18px}.lead img{width:100%;height:100%;min-height:210px;object-fit:contain;background:#fff0f7;border-radius:14px}
+.lead{display:grid;grid-template-columns:1.15fr 1fr;gap:18px}.lead img{width:100%;height:100%;max-height:300px;object-fit:contain;background:#fff0f7;border-radius:14px}
 h2{margin:4px 0 8px;font-size:23px;line-height:1.45}.date{color:#a07a95;font-size:13px}
 .tag{display:inline-block;background:#ffe3f1;color:#d63384;border-radius:999px;padding:2px 10px;font-size:12px}
 .sum{color:#6b5566;line-height:1.75;margin:8px 0}a{color:#d63384;text-decoration:none;font-weight:600}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .item{display:flex;gap:12px}.item img{width:104px;height:80px;object-fit:cover;border-radius:12px;flex:none;background:#ffe3f1}
 .item b{font-size:15.5px;line-height:1.5;display:block;margin-top:5px}
-.item .sum{font-size:14.5px;color:#5b4756;line-height:1.65;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.item .sum{font-size:14.5px;color:#5b4756;line-height:1.65;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
 details{margin-top:6px}summary{cursor:pointer;color:#d63384;font-size:13px}
 footer{text-align:center;color:#a07a95;font-size:13px;margin-top:28px}
 @media(max-width:640px){.lead,.grid{grid-template-columns:1fr}.head{flex-direction:column;text-align:center}h1{font-size:25px}.lead img{min-height:180px}}
@@ -32,11 +32,11 @@ const PRESET=['全部','官方动画','官方漫画·国外','官方漫画·国�
 function render(){
  const all=DATA.issues.flatMap(x=>x.items);
  const tags=PRESET.filter(t=>t==='全部'||all.some(x=>x.category===t));
- const shown=expanded?tags:tags.slice(0,6);
+ const shown=tags;
  document.getElementById('issues').innerHTML=DATA.issues.map((x,n)=>`<button class="${n===curIssue?'on':''}" onclick="curIssue=${n};curTag='全部';render()">第 ${x.no} 期</button>`).join('')+
   `<button class="more" onclick="document.getElementById('archive').scrollIntoView({behavior:'smooth'})">档案馆</button><button class="more" onclick="dense=!dense;render()">${dense?'图文':'快读'}</button>`;
  document.getElementById('tags').innerHTML=shown.map(t=>`<button class="${t===curTag?'on':''}" onclick="curTag='${t}';render()">${t}</button>`).join('')+
-  (tags.length>6?`<button class="more" onclick="expanded=!expanded;render()">${expanded?'收起 ▲':'更多分类 ▼'}</button>`:'');
+  '';
  const i=DATA.issues[curIssue];
  const items=curTag==='全部'?i.items:all.filter(x=>x.category===curTag);
  const lead=items[0], rest=items.slice(1);
