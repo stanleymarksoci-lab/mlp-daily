@@ -15,11 +15,25 @@ h1{margin:0;font-size:32px;letter-spacing:2px}header p{margin:8px 0 0;line-heigh
 .tag{display:inline-block;border-radius:999px;padding:3px 12px;font-size:12px;margin-bottom:8px;color:#fff;background:#f472b6}
 .tag.社区{background:#60a5fa}.tag.同人{background:#a78bfa}.tag.联动{background:#fb923c}
 b{font-size:17px;line-height:1.5}.sum{color:#6b5566;line-height:1.75;margin:8px 0}a{color:#d63384;text-decoration:none;font-weight:600}
-footer{text-align:center;color:#a07a95;font-size:13px;margin-top:30px;letter-spacing:1px}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}nav button{border:1px solid #ffd6ea;background:#fff;color:#d63384;border-radius:999px;padding:7px 14px;font-size:14px;cursor:pointer}nav button.on{background:#d63384;color:#fff;border-color:#d63384}footer{text-align:center;color:#a07a95;font-size:13px;margin-top:30px;letter-spacing:1px}
 @media(max-width:560px){.head{flex-direction:column;text-align:center}h1{font-size:27px}.item{flex-direction:column}.item img{width:100%;height:190px}.issue{padding:18px}header{padding:24px 18px}}
 </style></head><body>
 <header><div class="head"><img src="pinkie.jpg" alt="Pinkie Pie"><div><h1>MLP 每日新闻</h1><p>小马镇的风，吹来远方的消息。<br>官方、社区与同人，一日一期，慢慢读。</p></div></div>
 <div class="bubble">碧琪播报：新的一天，新的派对！先看看小马们今天又带来了什么好消息吧 🎈</div></header>
-<div id="app">加载中…</div><footer>乔伊的口袋 · 友谊就是魔法</footer>
-<script>fetch('data.json?t='+Date.now()).then(r=>r.json()).then(d=>{document.getElementById('app').innerHTML=d.issues.map(i=>`<section class="issue"><h2>第 ${i.no} 期 · ${i.headline||''}</h2><div class="date">${i.date}</div>${i.intro?`<p class="sum">${i.intro}</p>`:''}`+i.items.map(x=>`<article class="item">${x.image?`<img src="${x.image}" alt="" loading="lazy">`:''}<div><span class="tag ${x.category}">${x.category}</span><br><b>${x.title}</b><p class="sum">${x.summary}</p><a href="${x.url}" target="_blank" rel="noopener">🔗 ${x.source||"查看来源"}</a></div></article>`).join('')+'</section>').join('')||'暂无内容'}).catch(()=>document.getElementById('app').textContent='暂无内容')</script>
+<nav id="nav"></nav><div id="app">加载中…</div><footer>乔伊的口袋 · 友谊就是魔法</footer>
+<script>
+let DATA=null,curIssue=0,curTag='全部';
+function render(){
+ const i=DATA.issues[curIssue]; if(!i){document.getElementById('app').textContent='暂无内容';return}
+ const tags=['全部',...new Set(i.items.map(x=>x.category))];
+ document.getElementById('nav').innerHTML=
+  DATA.issues.map((x,n)=>`<button class="${n===curIssue?'on':''}" onclick="curIssue=${n};curTag='全部';render()">第 ${x.no} 期</button>`).join('')+
+  '<span style="flex-basis:100%"></span>'+
+  tags.map(t=>`<button class="${t===curTag?'on':''}" onclick="curTag='${t}';render()">${t}</button>`).join('');
+ const items=i.items.filter(x=>curTag==='全部'||x.category===curTag);
+ document.getElementById('app').innerHTML=`<section class="issue"><h2>第 ${i.no} 期 · ${i.headline||''}</h2><div class="date">${i.date}</div>${i.intro?`<p class="sum">${i.intro}</p>`:''}`+
+  items.map(x=>`<article class="item">${x.image?`<img src="${x.image}" alt="" loading="lazy">`:''}<div><span class="tag">${x.category}</span><br><b>${x.title}</b><p class="sum">${x.summary}</p><a href="${x.url}" target="_blank" rel="noopener">🔗 ${x.source||'查看来源'}</a></div></article>`).join('')+'</section>';
+}
+fetch('data.json?t='+Date.now()).then(r=>r.json()).then(d=>{DATA=d;render()}).catch(()=>document.getElementById('app').textContent='暂无内容');
+</script>
 </body></html>
