@@ -1,10 +1,10 @@
 <!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>MLP 每日新闻 · 乔伊的口袋</title>
 <style>
-*{box-sizing:border-box}body{font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;max-width:860px;margin:0 auto;padding:18px 14px 56px;color:#3a2b3f;background:#fdf2f8;background-image:radial-gradient(#ffd6ea 1.5px,transparent 1.5px),radial-gradient(#e9d5ff 1.5px,transparent 1.5px);background-size:26px 26px;background-position:0 0,13px 13px}
+*{box-sizing:border-box}body{text-autospace:normal;font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;max-width:1040px;margin:0 auto;padding:18px 14px 56px;color:#3a2b3f;background:#fdf2f8;background-image:radial-gradient(#ffd6ea 1.5px,transparent 1.5px),radial-gradient(#e9d5ff 1.5px,transparent 1.5px);background-size:26px 26px;background-position:0 0,13px 13px}
 header{position:relative;overflow:hidden;background:linear-gradient(120deg,#ff8fc7,#ffb3d9 45%,#c4b5fd);border-radius:26px;padding:24px;color:#fff;box-shadow:0 14px 34px rgba(214,51,132,.26)}
 .head{display:flex;gap:16px;align-items:center}header img{width:82px;height:82px;border-radius:50%;object-fit:cover;border:4px solid #fff;flex:none;background:#fff}
-h1{margin:0;font-size:29px;letter-spacing:2px}header p{margin:6px 0 0;line-height:1.65}
+h1{margin:0;font-size:29px;letter-spacing:2px}header p{margin:6px 0 0;line-height:1.65;color:#fff;font-weight:600;text-shadow:0 1px 6px rgba(150,20,90,.35)} .mastmeta{margin-left:auto;text-align:right;font-size:13px;line-height:1.9;background:rgba(255,255,255,.22);border-radius:14px;padding:10px 14px;flex:none}
 .bar{position:sticky;top:0;z-index:9;background:#fdf2f8;backdrop-filter:blur(8px);padding:10px 0;border-bottom:1px solid #ffd6ea}
 .row{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin:5px 0}
 button{border:1px solid #ffd6ea;background:#fff;color:#b8327d;border-radius:999px;padding:6px 13px;font-size:13.5px;cursor:pointer;transition:.15s}
@@ -20,10 +20,10 @@ h2{margin:4px 0 8px;font-size:23px;line-height:1.45}.date{color:#a07a95;font-siz
 .item b{font-size:15.5px;line-height:1.5;display:block;margin-top:5px}
 .item .sum{font-size:14.5px;color:#5b4756;line-height:1.65;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
 details{margin-top:6px}summary{cursor:pointer;color:#d63384;font-size:13px}
-footer{text-align:center;color:#a07a95;font-size:13px;margin-top:28px}
+.toc{margin:8px 0 0;padding-left:20px;line-height:1.75;display:grid;grid-template-columns:1fr 1fr;gap:2px 24px}.toc a{color:#7a3b5e;font-weight:500}.toc a:hover{color:#d63384} @media(max-width:640px){.toc{grid-template-columns:1fr}.mastmeta{margin:0 auto}} footer{text-align:center;color:#a07a95;font-size:13px;margin-top:28px}
 @media(max-width:640px){.lead,.grid{grid-template-columns:1fr}.head{flex-direction:column;text-align:center}h1{font-size:25px}.lead img{min-height:180px}}
 </style></head><body>
-<header><div class="head"><img src="pinkie.jpg" alt="Pinkie Pie"><div><h1>MLP 每日新闻</h1><p>小马镇的风，吹来远方的消息。官方、社区与同人，一日一期，慢慢读。</p></div></div></header>
+<header><div class="head"><img src="pinkie.jpg" alt="Pinkie Pie"><div><h1>MLP 每日新闻</h1><p>小马镇的风，吹来远方的消息。官方、社区与同人，一日一期，慢慢读。</p></div><div class="mastmeta" id="mastmeta">最新一期<br>加载中</div></div></header>
 <div id="prog" style="position:fixed;top:0;left:0;height:3px;background:#d63384;width:0;z-index:99"></div><div class="bar"><div class="row" id="issues"></div><div class="row" id="tags"></div></div>
 <main id="app">加载中…</main><footer>乔伊的口袋 · 友谊就是魔法</footer>
 <script>
@@ -40,14 +40,14 @@ function render(){
  const i=DATA.issues[curIssue];
  const items=curTag==='全部'?i.items:all.filter(x=>x.category===curTag);
  const lead=items[0], rest=items.slice(1);
- const toc=curTag==='全部'?`<section class="card"><b>今日要点</b><ol style="margin:8px 0 0;padding-left:20px;line-height:1.9">${items.map((x,n)=>`<li><a href="#item${n}">${x.title}</a> <span class="tag">${x.category}</span></li>`).join('')}</ol></section>`:'';
- const card=(x,n)=>`<article class="card item" id="item${n+1}">${x.image?`<img src="${x.image}" loading="lazy" alt="${x.title}">`:`<img src="pinkie.jpg" loading="lazy" alt="${x.title}" style="object-fit:cover;opacity:.85">`}<div><span class="tag">${x.category}</span><b>${x.title}</b><p class="sum">${x.summary}</p><a href="${x.url}" target="_blank" rel="noopener">🔗 ${x.source||'来源'}</a></div></article>`;
+ const toc=curTag==='全部'?`<section class="card"><b>今日要点</b><ol class="toc">${items.map((x,n)=>`<li><a href="#item${n}">${x.title}</a></li>`).join('')}</ol></section>`:'';
+ const card=(x,n)=>`<article class="card item" id="item${n+1}">${x.image?`<img src="${x.image}" loading="lazy" alt="${x.title}">`:`<img src="pinkie.jpg" loading="lazy" alt="暂无配图" style="object-fit:cover;opacity:.55;filter:saturate(.6)">`}<div><span class="tag">${x.category}</span><b><a href="${x.url}" target="_blank" rel="noopener" style="color:inherit">${x.title}</a></b><p class="sum">${x.summary}</p><a href="${x.url}" target="_blank" rel="noopener">原文 · ${x.source||'来源'} ↗</a></div></article>`;
  document.getElementById('app').innerHTML=
   (curTag==='全部'?`<section class="card"><div class="date">第 ${i.no} 期 · ${i.date}</div><h2>${i.headline||''}</h2><p class="sum">${i.intro||''}</p></section>`:`<section class="card"><h2>${curTag}</h2><div class="date">共 ${items.length} 条 · 跨期查阅</div></section>`)+
-  (lead?`<section class="card lead">${lead.image?`<img src="${lead.image}" alt="">`:''}<div><span class="tag">${lead.category}</span><h2>${lead.title}</h2><p class="sum">${lead.summary}</p><a href="${lead.url}" target="_blank" rel="noopener">🔗 ${lead.source||'来源'}</a></div></section>`:'<section class="card">暂无此类消息。</section>')+
+  (lead?`<section class="card lead">${lead.image?`<img src="${lead.image}" alt="">`:''}<div><span class="tag">${lead.category}</span><h2><a href="${lead.url}" target="_blank" rel="noopener" style="color:inherit">${lead.title}</a></h2><p class="sum">${lead.summary}</p><a href="${lead.url}" target="_blank" rel="noopener">原文 · ${lead.source||'来源'} ↗</a></div></section>`:'<section class="card">暂无此类消息。</section>')+
   toc+`<div class="${dense?'':'grid'}">${rest.map(card).join('')}</div>`+
   `<section class="card" id="archive"><h2>档案馆</h2><div class="date">共 ${DATA.issues.length} 期 · 按年月归档</div>`+
-  DATA.issues.map((x,n)=>`<p class="sum"><a href="#" onclick="curIssue=${n};curTag='全部';render();window.scrollTo({top:0,behavior:'smooth'});return false">第 ${x.no} 期 · ${x.date} · ${x.headline||''}</a></p>`).join('')+'</section>';
+  (()=>{let last='';return DATA.issues.map((x,n)=>{const ym=(x.date||'').slice(0,7);const h=ym!==last?`<h3 style="margin:16px 0 4px;color:#b8327d">${ym.replace('-',' 年 ')} 月</h3>`:'';last=ym;return h+`<p class="sum"><a href="#" onclick="curIssue=${n};curTag='全部';render();window.scrollTo({top:0,behavior:'smooth'});return false">第 ${x.no} 期 · ${x.date} · ${x.headline||''}</a></p>`}).join('')})()+'</section>';
 }
-fetch('data.json?t='+Date.now()).then(r=>r.json()).then(d=>{DATA=d;render()});
+fetch('data.json?t='+Date.now()).then(r=>r.json()).then(d=>{DATA=d;const l=d.issues[0];if(l)document.getElementById('mastmeta').innerHTML='最新一期 · 第 '+l.no+' 期<br>'+l.date+'<br>共 '+l.items.length+' 条';render()});
 </script></body></html>
