@@ -24,27 +24,28 @@ footer{text-align:center;color:#a07a95;font-size:13px;margin-top:28px}
 @media(max-width:640px){.lead,.grid{grid-template-columns:1fr}.head{flex-direction:column;text-align:center}h1{font-size:25px}.lead img{min-height:180px}}
 </style></head><body>
 <header><div class="head"><img src="pinkie.jpg" alt="Pinkie Pie"><div><h1>MLP 每日新闻</h1><p>小马镇的风，吹来远方的消息。官方、社区与同人，一日一期，慢慢读。</p></div></div></header>
-<div class="bar"><div class="row" id="issues"></div><div class="row" id="tags"></div></div>
+<div id="prog" style="position:fixed;top:0;left:0;height:3px;background:#d63384;width:0;z-index:99"></div><div class="bar"><div class="row" id="issues"></div><div class="row" id="tags"></div></div>
 <main id="app">加载中…</main><footer>乔伊的口袋 · 友谊就是魔法</footer>
 <script>
-let DATA,curIssue=0,curTag='全部',expanded=false;
+let DATA,curIssue=0,curTag='全部',expanded=false,dense=false;addEventListener('scroll',()=>{const h=document.documentElement;document.getElementById('prog').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'})
 const PRESET=['全部','官方动画','官方漫画','官方玩具','联动活动·国内','联动活动·国外','线下马展·国内','线下马展·国外','社区资讯','同人漫画','同人绘画','同人文','同人游戏'];
 function render(){
  const all=DATA.issues.flatMap(x=>x.items);
  const tags=PRESET.filter(t=>t==='全部'||all.some(x=>x.category===t));
  const shown=expanded?tags:tags.slice(0,6);
  document.getElementById('issues').innerHTML=DATA.issues.map((x,n)=>`<button class="${n===curIssue?'on':''}" onclick="curIssue=${n};curTag='全部';render()">第 ${x.no} 期</button>`).join('')+
-  `<button class="more" onclick="document.getElementById('archive').scrollIntoView({behavior:'smooth'})">档案馆</button>`;
+  `<button class="more" onclick="document.getElementById('archive').scrollIntoView({behavior:'smooth'})">档案馆</button><button class="more" onclick="dense=!dense;render()">${dense?'图文':'快读'}</button>`;
  document.getElementById('tags').innerHTML=shown.map(t=>`<button class="${t===curTag?'on':''}" onclick="curTag='${t}';render()">${t}</button>`).join('')+
   (tags.length>6?`<button class="more" onclick="expanded=!expanded;render()">${expanded?'收起 ▲':'更多分类 ▼'}</button>`:'');
  const i=DATA.issues[curIssue];
  const items=curTag==='全部'?i.items:all.filter(x=>x.category===curTag);
  const lead=items[0], rest=items.slice(1);
- const card=x=>`<article class="card item">${x.image?`<img src="${x.image}" loading="lazy" alt="">`:''}<div><span class="tag">${x.category}</span><b>${x.title}</b><p class="sum">${x.summary}</p><a href="${x.url}" target="_blank" rel="noopener">🔗 ${x.source||'来源'}</a></div></article>`;
+ const toc=curTag==='全部'?`<section class="card"><b>今日要点</b><ol style="margin:8px 0 0;padding-left:20px;line-height:1.9">${items.map((x,n)=>`<li><a href="#item${n}">${x.title}</a> <span class="tag">${x.category}</span></li>`).join('')}</ol></section>`:'';
+ const card=(x,n)=>`<article class="card item" id="item${n+1}">${x.image?`<img src="${x.image}" loading="lazy" alt="">`:''}<div><span class="tag">${x.category}</span><b>${x.title}</b><p class="sum">${x.summary}</p><a href="${x.url}" target="_blank" rel="noopener">🔗 ${x.source||'来源'}</a></div></article>`;
  document.getElementById('app').innerHTML=
   (curTag==='全部'?`<section class="card"><div class="date">第 ${i.no} 期 · ${i.date}</div><h2>${i.headline||''}</h2><p class="sum">${i.intro||''}</p></section>`:`<section class="card"><h2>${curTag}</h2><div class="date">共 ${items.length} 条 · 跨期查阅</div></section>`)+
   (lead?`<section class="card lead">${lead.image?`<img src="${lead.image}" alt="">`:''}<div><span class="tag">${lead.category}</span><h2>${lead.title}</h2><p class="sum">${lead.summary}</p><a href="${lead.url}" target="_blank" rel="noopener">🔗 ${lead.source||'来源'}</a></div></section>`:'<section class="card">暂无此类消息。</section>')+
-  `<div class="grid">${rest.map(card).join('')}</div>`+
+  toc+`<div class="${dense?'':'grid'}">${rest.map(card).join('')}</div>`+
   `<section class="card" id="archive"><h2>档案馆</h2><div class="date">共 ${DATA.issues.length} 期 · 按年月归档</div>`+
   DATA.issues.map((x,n)=>`<p class="sum"><a href="#" onclick="curIssue=${n};curTag='全部';render();window.scrollTo({top:0,behavior:'smooth'});return false">第 ${x.no} 期 · ${x.date} · ${x.headline||''}</a></p>`).join('')+'</section>';
 }
