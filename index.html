@@ -185,7 +185,7 @@ footer{text-align:center;color:var(--dim);font-size:13px;margin-top:34px;line-he
  .golink{padding:11px 16px}
  .pn .val{font-size:15.5px}
 }
-.chev{display:inline-block;width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin:0 2px 3px 6px;vertical-align:middle;transition:transform .2s}.chev.up{transform:rotate(-135deg);margin-bottom:-1px}
+.chev{display:inline-block;width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin:0 2px 3px 6px;vertical-align:middle;transition:transform .35s cubic-bezier(.4,0,.2,1)}.chev.up{transform:rotate(-135deg);margin-bottom:-1px}
 </style></head><body>
 <div id="prog"></div>
 <div class="rainbow"></div>
@@ -416,11 +416,11 @@ document.addEventListener('click',e=>{
  else if(act==='issue'){curIssue=+arg;view='daily';tagFilter='全部';favOnly=false;render();scrollTo({top:0,behavior:'smooth'})}
  else if(act==='cat'){curTag=arg;tagFilter='全部';render()}
  else if(act==='tag'){tagFilter=arg;render()}
- else if(act==='tagpanel'){tagPanelOpen=!tagPanelOpen;render()}
+ else if(act==='tagpanel'){const c=el.querySelector('.chev');if(c)c.classList.toggle('up');tagPanelOpen=!tagPanelOpen;setTimeout(render,180)}
  else if(act==='fav'){favOnly=!favOnly;render()}
  else if(act==='dense'){dense=arg==='1';render()}
  else if(act==='clearfilter'){tagFilter='全部';favOnly=false;render()}
- else if(act==='toc'){tocOpen=!tocOpen;render()}
+ else if(act==='toc'){const c=el.querySelector('.chev');if(c)c.classList.toggle('up');tocOpen=!tocOpen;setTimeout(render,180)}
  else if(act==='pony'){view='cats';curTag='线下马展';tagFilter='全部';render();scrollTo({top:0,behavior:'smooth'})}
  else if(act==='copy'){copyIssue()}
  else if(act==='refresh'){loadData(true)}
@@ -433,7 +433,7 @@ document.addEventListener('click',e=>{
  }
  else if(act==='expand'){
    const card=el.closest('.card');card.classList.toggle('open');
-   el.innerHTML=card.classList.contains('open')?'收起 <span class="chev up"></span>':'展开 <span class="chev"></span>';
+   const open=card.classList.contains('open');el.childNodes[0].textContent=open?'收起 ':'展开 ';const c=el.querySelector('.chev');if(c)c.classList.toggle('up',open);
    if(card.classList.contains('open'))markRead(card.dataset.url);
  }
  else if(act==='golink'){markRead(el.dataset.url)}
