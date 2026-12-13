@@ -23,6 +23,7 @@ button{font-family:inherit;cursor:pointer}
 a{color:inherit;text-decoration:none}
 #prog{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--pink),#a78bfa);width:0;z-index:99}
 
+.rainbow{height:5px;border-radius:999px;margin:0 0 14px;background:linear-gradient(90deg,#ff5f6d,#ffc371,#f9e04b,#7ed957,#4db8ff,#a78bfa)}
 /* top search */
 .topsearch{display:flex;gap:10px;margin-bottom:12px}
 .topsearch input{flex:1;min-width:0;border:1px solid var(--line);border-radius:999px;padding:13px 20px;background:var(--card);color:var(--ink);font-size:15px;outline:none;font-family:inherit}
@@ -114,6 +115,7 @@ body.light .seg button.on{background:var(--pink);color:#fff}
 .card.lead h3{font-size:24px}
 .sum{color:var(--mut);line-height:1.8;font-size:15.5px;margin:0}
 .card:not(.open) .extra{display:none}
+.card:not(.open) .sum{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .orig{color:var(--dim);font-size:14.5px;margin-top:12px}
 .info{margin-top:14px;background:var(--card2);border-radius:16px;padding:13px 16px;display:grid;gap:8px;font-size:15px;font-weight:600}
 body.light .info{background:#fdf2f8}
@@ -185,6 +187,7 @@ footer{text-align:center;color:var(--dim);font-size:13px;margin-top:34px;line-he
 }
 </style></head><body>
 <div id="prog"></div>
+<div class="rainbow"></div>
 <div class="topsearch"><input id="topq" type="search" placeholder="🔍 检索往期：联动、漫画、同人…"><button id="topSearchBtn">搜索</button></div>
 <nav class="tabs">
 <button class="tab" data-v="daily" data-act="go" data-arg="daily"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5v13z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>日报</button>
@@ -248,16 +251,12 @@ function cardHTML(x,opts){
  const place=x.place||x.location||'',time=x.time||x.when||'';
  const starred=stars.has(x.url);
  let h='<article class="card'+(lead?' lead':'')+(open?' open':'')+'" id="'+(opts.id||'')+'" data-url="'+esc(x.url)+'">';
- if(x.image){
-   h+='<div class="cover"><img src="'+esc(x.image)+'" loading="lazy" alt="">';
-   h+=lead?'<span class="lead-badge">头条</span>':tagsHTML(x,false);
-   h+='</div>';
- }else if(lead){
-   h+='<span class="lead-badge">头条</span>';
- }
+ const cover=x.image||'img/fallback-rainbow.jpg';
+ h+='<div class="cover"><img src="'+esc(cover)+'" loading="lazy" alt="">';
+ h+=lead?'<span class="lead-badge">头条</span>':tagsHTML(x,false);
+ h+='</div>';
  h+='<div class="body">';
- if(lead)h+=tagsHTML(x,true).replace('tags inline','tags inline').replace('padding:16px 20px 0','padding:0 0 12px');
- else if(!x.image)h+=tagsHTML(x,true).replace('padding:16px 20px 0','padding:0 0 12px');
+ if(lead)h+=tagsHTML(x,true);
  h+='<div class="src">'+esc(x.source||'')+(date?' <span class="dt">· '+esc(date)+'</span>':'')+'</div>';
  h+='<h3><a href="'+esc(x.url)+'" target="_blank" rel="noopener">'+esc(x.title)+'</a></h3>';
  h+='<p class="sum">'+esc(x.summary)+'</p>';
