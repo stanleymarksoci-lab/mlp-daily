@@ -18,10 +18,10 @@ body.light{
 html{scroll-behavior:smooth}
 body{font-family:Roboto,"Noto Sans SC","Noto Sans CJK SC","PingFang SC","Microsoft YaHei",sans-serif;letter-spacing:0;max-width:760px;margin:0 auto;padding:16px 14px 80px;color:var(--ink);background:var(--bg);
  background-image:radial-gradient(var(--dot1) 2px,transparent 2.2px),radial-gradient(var(--dot2) 2px,transparent 2.2px);
- background-size:34px 34px;background-position:0 0,17px 17px;background-attachment:fixed;transition:background .3s,color .3s}
+ background-size:34px 34px;background-position:0 0,17px 17px;}
 button{font-family:inherit;cursor:pointer}
 a{color:inherit;text-decoration:none}
-#prog{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--pink),#a78bfa);width:0;z-index:99}
+#prog{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--pink),#a78bfa);width:100%;transform:scaleX(0);transform-origin:0 50%;z-index:99}
 
 .rainbow{height:5px;border-radius:999px;margin:0 0 14px;background:linear-gradient(90deg,#ff5f6d,#ffc371,#f9e04b,#7ed957,#4db8ff,#a78bfa)}
 /* top search */
@@ -99,7 +99,7 @@ body.light .seg button.on{background:var(--pink);color:#fff}
 .tags{position:absolute;top:14px;left:14px;right:14px;display:flex;flex-wrap:wrap;gap:7px}
 .tags.inline{position:static;padding:16px 20px 0}
 .card .body .tags.inline{padding:0 0 12px}
-.tag{border-radius:999px;padding:4px 13px;font-size:13px;font-weight:700;color:#fff;background:rgba(36,21,64,.82);backdrop-filter:blur(3px)}
+.tag{border-radius:999px;padding:4px 13px;font-size:13px;font-weight:700;color:#fff;background:rgba(36,21,64,.82);}
 .tag.main{background:var(--teal)}
 .tag.main.pink{background:#a63d63}
 .tag.main.purple{background:#6d4fa1}
@@ -119,11 +119,16 @@ body.light .info{background:#fdf2f8}
 .card .foot{display:flex;align-items:center;gap:12px;margin-top:16px}
 .expand{border:none;background:none;color:var(--pink);font-size:15.5px;font-weight:700;padding:6px 2px}
 .starbtn{margin-left:auto;width:46px;height:46px;border-radius:50%;border:1.5px solid var(--line);background:transparent;color:var(--mut);font-size:20px;display:flex;align-items:center;justify-content:center;transition:.15s;flex:none}
-.starbtn.on{color:#ffb020;border-color:#ffb020}
+.starbtn.on{color:#ffb020;border-color:#ffb020;background:rgba(255,176,32,.12)}
+.star-ic{font-size:20px;line-height:1;display:inline-block}
+.tool .star-ic{font-size:17px}
+.tool.on .star-ic{color:#ffb020}
 .golink{background:#17455c;color:#bfe6f7;border-radius:999px;padding:12px 22px;font-size:15.5px;font-weight:700;display:inline-flex;align-items:center;gap:7px;flex:none}
 body.light .golink{background:#e0f2fe;color:#0369a1}
-.card.lead .foot .favpill{margin-left:0;width:auto;height:auto;border-radius:999px;padding:11px 20px;font-size:15px;font-weight:700;gap:7px;color:var(--ink)}
+.card.lead .foot .favpill{margin-left:0;width:auto;height:46px;border-radius:999px;padding:0 20px;font-size:15px;font-weight:700;gap:7px;color:var(--mut)}
 .card.lead .foot .favpill.on{color:#ffb020}
+.card.lead .foot .favpill .fav-txt{color:var(--ink)}
+.card.lead .foot .favpill.on .fav-txt{color:#ffb020}
 .card.lead .golink{background:var(--chip);color:var(--ink)}
 body.dense .card .cover img{display:none}
 body.dense .card .tags{position:static;padding:14px 20px 0}
@@ -186,32 +191,30 @@ footer{text-align:center;color:var(--dim);font-size:13px;margin-top:34px;line-he
 /* transitions & animation */
 @keyframes riseIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
-@keyframes gradFlow{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
-#app.anim .card,#app.anim .headcard,#app.anim .toccard,#app.anim .issue,#app.anim .panel,#app.anim .prevnext,#app.anim .actions{animation:riseIn .5s cubic-bezier(.22,.8,.32,1) both}
+#app.anim .card,#app.anim .headcard,#app.anim .toccard,#app.anim .issue,#app.anim .panel,#app.anim .prevnext,#app.anim .actions{animation:riseIn .38s cubic-bezier(.22,.8,.32,1) both;will-change:transform,opacity}
 #app.anim .headcard{animation-delay:0s}
-.headcard{background-size:220% 220%;animation:gradFlow 14s ease infinite}
-#app.anim .headcard{animation:riseIn .5s cubic-bezier(.22,.8,.32,1) both,gradFlow 14s ease infinite}
-button,.btn,.tool,.chip,.tab,.golink,.pn,.issue,.toc li{transition:transform .18s ease,background .2s ease,color .2s ease,border-color .2s ease,box-shadow .25s ease,opacity .2s ease}
+#app.anim .headcard{animation:riseIn .4s cubic-bezier(.22,.8,.32,1) both}
+button,.btn,.tool,.chip,.tab,.golink,.pn,.issue{transition:transform .16s ease,background-color .16s ease,color .16s ease,border-color .16s ease}
 button:active,.btn:active,.tool:active,.chip:active,.golink:active{transform:scale(.96)}
-.btn:hover,.tool:hover,.chip:hover{transform:translateY(-1px)}
-.issue:hover,.pn:hover{transform:translateY(-2px);box-shadow:0 14px 34px rgba(0,0,0,.4)}
-body.light .issue:hover,body.light .pn:hover{box-shadow:0 12px 28px rgba(214,51,132,.18)}
+@media(hover:hover){.btn:hover,.tool:hover,.chip:hover{transform:translateY(-1px)}
+.issue:hover,.pn:hover{transform:translateY(-2px)}
 .card .cover{overflow:hidden}
 .card .cover img{transition:transform .6s cubic-bezier(.22,.8,.32,1)}
-.card:hover .cover img{transform:scale(1.04)}
-.starbtn:hover{transform:scale(1.1) rotate(8deg)}
+.card:hover .cover img{transform:scale(1.03)}
+.starbtn:hover{transform:scale(1.08)}
 .mane img{transition:transform .3s ease}
-.mane img:hover{transform:translateY(-5px) scale(1.06)}
-.tagpanel{display:grid;grid-template-rows:0fr;opacity:0;padding-top:0;padding-bottom:0;margin-bottom:0;border-width:0;transition:grid-template-rows .38s cubic-bezier(.4,0,.2,1),opacity .3s ease,padding .38s ease,margin .38s ease}
+.mane img:hover{transform:translateY(-4px) scale(1.05)}}
+
+.tagpanel{display:grid;grid-template-rows:0fr;opacity:0;padding-top:0;padding-bottom:0;margin-bottom:0;border-width:0;transition:grid-template-rows .28s cubic-bezier(.4,0,.2,1),opacity .3s ease,padding .28s ease,margin .28s ease}
 .tagpanel.open{display:grid;grid-template-rows:1fr;opacity:1;padding-top:14px;padding-bottom:14px;margin-bottom:12px;border-width:1px}
 .tagpanel>.chiprow{overflow:hidden;min-height:0}
-.toc{display:grid;grid-template-rows:1fr;transition:grid-template-rows .38s cubic-bezier(.4,0,.2,1),opacity .3s ease;opacity:1}
+.toc{display:grid;grid-template-rows:1fr;transition:grid-template-rows .28s cubic-bezier(.4,0,.2,1),opacity .3s ease;opacity:1}
 .toccard.closed .toc{display:grid;grid-template-rows:0fr;opacity:0}
 .toc>li{overflow:hidden}
-.extra{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .4s cubic-bezier(.4,0,.2,1),opacity .3s ease}
+.extra{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .28s cubic-bezier(.4,0,.2,1),opacity .3s ease}
 .card.open .extra{grid-template-rows:1fr;opacity:1}
 .extra-in{overflow:hidden;min-height:0}
-.sum{max-height:56px;overflow:hidden;transition:max-height .45s cubic-bezier(.4,0,.2,1)}
+.sum{max-height:56px;overflow:hidden;transition:max-height .3s cubic-bezier(.4,0,.2,1)}
 .card.open .sum{max-height:420px}
 .loading{text-align:center;color:var(--mut);padding:44px 0;animation:fadeIn .3s ease both}
 @media (prefers-reduced-motion:reduce){
@@ -296,7 +299,7 @@ function cardHTML(x,opts){
  const orig=x.origTitle||x.enTitle||x.originalTitle||'';
  const place=x.place||x.location||'',time=x.time||x.when||'';
  const starred=stars.has(x.url);
- let h='<article style="animation-delay:'+Math.min((opts.idx||0)*70,560)+'ms" class="card'+(lead?' lead':'')+(open?' open':'')+'" id="'+(opts.id||'')+'" data-url="'+esc(x.url)+'">';
+ let h='<article style="animation-delay:'+Math.min((opts.idx||0)*45,270)+'ms" class="card'+(lead?' lead':'')+(open?' open':'')+'" id="'+(opts.id||'')+'" data-url="'+esc(x.url)+'">';
  const cover=x.image||'img/fallback-rainbow.jpg';
  h+='<div class="cover"><img src="'+esc(cover)+'" loading="lazy" alt="">';
  h+=lead?'<span class="lead-badge">头条</span>':tagsHTML(x,false);
@@ -319,17 +322,17 @@ function cardHTML(x,opts){
  }
  h+='<div class="foot">';
  if(lead){
-   h+='<button class="starbtn favpill'+(starred?' on':'')+'" data-act="star" data-url="'+esc(x.url)+'">'+(starred?'★':'☆')+' 收藏</button>';
+   h+='<button class="starbtn favpill'+(starred?' on':'')+'" data-act="star" data-url="'+esc(x.url)+'"><span class="star-ic">'+(starred?'★':'☆')+'</span><span class="fav-txt">收藏</span></button>';
  }else{
    h+='<button class="expand" data-act="expand">'+(open?'收起 <span class="chev up"></span>':'展开 <span class="chev"></span>')+'</button>';
-   h+='<button class="starbtn'+(starred?' on':'')+'" data-act="star" data-url="'+esc(x.url)+'" title="收藏">'+(starred?'★':'☆')+'</button>';
+   h+='<button class="starbtn'+(starred?' on':'')+'" data-act="star" data-url="'+esc(x.url)+'" title="收藏"><span class="star-ic">'+(starred?'★':'☆')+'</span></button>';
  }
  h+='<a class="golink" href="'+esc(x.url)+'" target="_blank" rel="noopener" data-act="golink" data-url="'+esc(x.url)+'">跳转查询 ↗</a>';
  h+='</div></div></article>';
  return h;
 }
 function issueRow(x,n){
- return '<section style="animation-delay:'+Math.min(n*60,480)+'ms" class="issue'+(n===curIssue?' cur':'')+'" data-act="issue" data-arg="'+n+'">'
+ return '<section style="animation-delay:'+Math.min(n*40,240)+'ms" class="issue'+(n===curIssue?' cur':'')+'" data-act="issue" data-arg="'+n+'">'
   +'<div class="no"><small>第</small><b>'+x.no+'</b><small>期</small></div>'
   +'<div class="mid"><div class="drow"><span class="d">'+md(x.date)+'</span><span class="r">'+wk(x.date)+' · '+(x.count!=null?x.count:x.items.length)+' 条</span></div><div class="h">'+esc(x.headline)+'</div></div></section>';
 }
@@ -340,7 +343,7 @@ function maneHTML(){
 function toolbarHTML(cats){
  let h='<div class="toolbar">'
   +'<button class="tool'+(tagFilter!=='全部'?' on':'')+'" data-act="tagpanel">≣ 标签筛选 '+'<span class="chev'+(tagPanelOpen?' up':'')+'"></span>'+'</button>'
-  +'<button class="tool'+(favOnly?' on':'')+'" data-act="fav">☆ 收藏</button>'
+  +'<button class="tool'+(favOnly?' on':'')+'" data-act="fav"><span class="star-ic">'+(favOnly?'★':'☆')+'</span>收藏</button>'
   +'<div class="seg"><button class="'+(dense?'on':'')+'" data-act="dense" data-arg="1">≣ 快读</button>'
   +'<button class="'+(dense?'':'on')+'" data-act="dense" data-arg="0">▦ 图文</button></div></div>';
  h+='<div class="tagpanel'+(tagPanelOpen?' open':'')+'"><div class="chiprow">'
@@ -431,7 +434,7 @@ function renderArch(){
 function render(){
  if(!INDEX.length)return;
  const app=document.getElementById('app');
- app.classList.toggle('anim',animNext);animNext=false;
+ app.classList.toggle('anim',animNext);if(animNext){clearTimeout(app._animH);app._animH=setTimeout(()=>app.classList.remove('anim'),750)}animNext=false;
  document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.dataset.v===view));
  document.body.classList.toggle('dense',dense);
  app.innerHTML=view==='daily'?renderDaily():view==='cats'?renderCats():renderArch();
@@ -483,8 +486,12 @@ document.addEventListener('click',e=>{
  else if(act==='star'){
    const u=el.dataset.url;
    stars.has(u)?stars.delete(u):stars.add(u);saveSet('mlp-stars',stars);
-   el.classList.toggle('on',stars.has(u));
-   el.innerHTML=el.classList.contains('favpill')?((stars.has(u)?'★':'☆')+' 收藏'):(stars.has(u)?'★':'☆');
+   const on=stars.has(u);
+   document.querySelectorAll('[data-act="star"]').forEach(b=>{
+     if(b.dataset.url!==u)return;
+     b.classList.toggle('on',on);
+     const ic=b.querySelector('.star-ic');if(ic)ic.textContent=on?'★':'☆';
+   });
    if(favOnly)render();
  }
  else if(act==='expand'){
@@ -510,11 +517,16 @@ document.getElementById('fabTheme').addEventListener('click',()=>{
  try{localStorage.setItem('mlp-theme',light?'light':'dark')}catch(e){}
 });
 document.getElementById('topBtn').addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'}));
+let scrollTick=false;
 addEventListener('scroll',()=>{
- const h=document.documentElement;
- document.getElementById('prog').style.width=(h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight)*100)+'%';
- document.getElementById('topBtn').style.display=h.scrollTop>600?'flex':'none';
-});
+ if(scrollTick)return;scrollTick=true;
+ requestAnimationFrame(()=>{
+  scrollTick=false;
+  const h=document.documentElement;
+  document.getElementById('prog').style.transform='scaleX('+(h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight))+')';
+  document.getElementById('topBtn').style.display=h.scrollTop>600?'flex':'none';
+ });
+},{passive:true});
 function topSearch(){
  query=document.getElementById('topq').value.trim();
  view='cats';curTag='全部';tagFilter='全部';animNext=true;render();scrollTo({top:0,behavior:'smooth'});
