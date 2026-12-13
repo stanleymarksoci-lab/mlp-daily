@@ -2,29 +2,15 @@
   "no": 2,
   "date": "2026-12-13",
   "headline": "TrotCon线上马展本周末开启",
-  "intro": "本期所记，以社区与同人为主：TrotCon Online 于12月12日至13日在线举行，美国弗吉尼亚州卡尔佩珀将于12月13日举办卡牌社区活动，G6 官方新曲亦已发布。",
+  "intro": "本期所记，兼及官方、联动与同人：TrotCon Online 于12月12日至13日在线举行，G6 官方新曲与卡游圣诞卡牌相继推出，普吉岛商场集章活动将于12月15日开始。",
   "items": [
     {
-      "category": "官方音乐",
-      "title": "G6官方新曲Something Different发布",
-      "summary": "G6 官方歌曲《Something Different（Nightmare Edit）》已于12月11日发布，并同步推出伴奏版本。该曲为柔柔歌曲《Listen To Your Heart》的混音版本。",
-      "url": "https://www.youtube.com/watch?v=SRmUsFyksR8",
-      "source": "youtube.com",
-      "image": "img/2-lead-twilight.jpg",
-      "tag": "官方音乐",
-      "subtag": "G6新曲",
-      "region": "online",
-      "section": "official",
-      "origTitle": "Something Different (Nightmare Edit)",
-      "sourceDate": "2026-12-11",
-      "lead": true
-    },
-    {
-      "category": "社区资讯·国外",
+      "category": "线上马展",
       "title": "TrotCon线上马展日程公布并已开幕",
       "summary": "TrotCon Online 2026 的活动日程已经公布，开幕式于12月12日美东时间14时举行，活动持续至12月13日，参与者可经主办方 Discord 服务器参加。此为国外主办的线上马展，并非线下会场活动。",
       "url": "https://bsky.app/profile/trotcon.bsky.social/post/3n4gluy6pjs2o",
       "source": "bsky.app",
+      "image": "img/2-trotcon.jpg",
       "tag": "线上马展",
       "subtag": "TrotCon",
       "region": "online",
@@ -34,7 +20,35 @@
       "eventDate": "2026-12-12",
       "origTitle": "TrotCon Online 2026 Schedule",
       "sourceDate": null,
-      "image": "img/2-trotcon.jpg"
+      "lead": true
+    },
+    {
+      "category": "官方音乐",
+      "title": "G6官方新曲Something Different发布",
+      "summary": "G6 官方歌曲《Something Different（Nightmare Edit）》已于12月11日发布，并同步推出伴奏版本。该曲为柔柔歌曲《Listen To Your Heart》的混音版本，官方 Instagram 同日亦发布了该曲。",
+      "url": "https://www.youtube.com/watch?v=SRmUsFyksR8",
+      "source": "youtube.com",
+      "image": "img/2-lead-twilight.jpg",
+      "tag": "官方音乐",
+      "subtag": "G6新曲",
+      "region": "online",
+      "section": "official",
+      "origTitle": "Something Different (Nightmare Edit)",
+      "sourceDate": "2026-12-11"
+    },
+    {
+      "category": "官方玩具·国外",
+      "title": "卡游圣诞卡牌英国12月11日发售",
+      "summary": "卡游《小马宝莉》集换式卡牌第四弹 Hearth's Warming Eve 已于12月11日在英国发售。全套共197种卡、14个稀有度，以暖炉夜赠礼为主题，六位主角各有礼物指示物卡。",
+      "url": "https://collectorsedge.co.uk/blogs/news/my-little-pony-tcg-hearths-warming-eve",
+      "source": "collectorsedge.co.uk",
+      "image": "img/2-7.jpg",
+      "tag": "官方玩具",
+      "subtag": "卡牌",
+      "region": "overseas",
+      "section": "merch",
+      "origTitle": "My Little Pony TCG Hearth's Warming Eve: UK Release, Cards",
+      "sourceDate": "2026-12-09"
     },
     {
       "category": "线下马展·国外",
@@ -42,6 +56,7 @@
       "summary": "美国弗吉尼亚州卡尔佩珀（Culpeper）将于12月13日13时至16时在 Collector’s Den（206 S Main St, Suite 101）举办 My Little Pony 卡牌游戏社区活动 Pony Day，免费入场，内容包括休闲对局、卡牌交换与收藏展示。",
       "url": "https://culpeperdowntown.com/facebook-event/my-little-pony-tcg-pony-day-12-13-26-collectors-den/",
       "source": "culpeperdowntown.com",
+      "image": "",
       "tag": "线下马展",
       "subtag": "卡牌活动",
       "region": "overseas",
@@ -51,6 +66,40 @@
       "eventDate": "2026-12-13",
       "origTitle": "My Little Pony TCG: Pony Day 12.13.26 @Collector’s Den",
       "sourceDate": "2026-12-12"
+    },
+    {
+      "category": "联动活动·国外",
+      "title": "普吉岛商场小马集章活动12月15日开始",
+      "summary": "泰国普吉岛芭东 Jungceylon 购物中心的圣诞主题活动持续至2027年1月15日，六位主角首次在普吉岛展出。其中集章活动将于12月15日开始，至2027年1月15日，集齐六个打卡点印章可兑换贴纸套装。",
+      "url": "https://www.nationthailand.com/pr-news/40073963",
+      "source": "nationthailand.com",
+      "image": "img/2-8.jpg",
+      "tag": "联动活动",
+      "subtag": "商场活动",
+      "region": "overseas",
+      "section": "collab",
+      "place": "泰国普吉岛芭东 Jungceylon 购物中心",
+      "time": "12月15日至2027年1月15日",
+      "eventDate": "2026-12-15",
+      "origTitle": "Jungceylon Brings the Magic of “My Little Pony” to Phuket for the First Time",
+      "sourceDate": "2026-11-26"
+    },
+    {
+      "category": "联动活动·国外",
+      "title": "明日方舟联动前维护安排公布",
+      "summary": "《明日方舟》国际服将于12月17日04时至08时（UTC-7）进行强制更新维护，联动签到活动随即于08时开启。官方提醒玩家事先绑定账号，以免进度遗失。",
+      "url": "https://www.animonlifeofficial.com/animon-hub/arknights-december-17-2026-maintenance-mandatory-update",
+      "source": "animonlifeofficial.com",
+      "image": "img/2-9.jpg",
+      "tag": "明日方舟联动",
+      "subtag": "维护更新",
+      "region": "overseas",
+      "section": "collab",
+      "place": "线上（国际服）",
+      "time": "12月17日04:00–08:00（UTC-7）维护",
+      "eventDate": "2026-12-17",
+      "origTitle": "Arknights December 17, 2026 Maintenance: Mandatory Update and US Time",
+      "sourceDate": "2026-12-11"
     },
     {
       "category": "社区资讯·国外",
@@ -81,6 +130,20 @@
       "sourceDate": "2026-12-12"
     },
     {
+      "category": "同人漫画·国外",
+      "title": "同人漫画Magical Harmonics第8页更新",
+      "summary": "作者 Furufoo 于12月12日在 Bluesky 发布同人漫画《Magical Harmonics》第8页，本页以紫悦与星光熠熠的对话为主，并附 Derpibooru 原图链接。",
+      "url": "https://bsky.app/profile/furufoo.art/post/3n4ilqkoodc2u",
+      "source": "bsky.app",
+      "image": "img/2-10.jpg",
+      "tag": "同人漫画",
+      "subtag": "作者原帖",
+      "region": "online",
+      "section": "fan",
+      "origTitle": "Magical Harmonics - 8 (The actual page 8!)",
+      "sourceDate": "2026-12-12"
+    },
+    {
       "category": "同人绘画·国外",
       "title": "同人绘画画廊第5662期更新",
       "summary": "Equestria Daily 的同人绘画画廊 Drawfriend Stuff 更新至第5662期，本期以蝙蝠小马为开篇，汇总近期社区绘画作品及作者原帖。",
@@ -93,6 +156,20 @@
       "section": "fan",
       "origTitle": "Drawfriend Stuff (Pony Art Gallery) #5662",
       "sourceDate": "2026-12-12"
+    },
+    {
+      "category": "同人绘画·国外",
+      "title": "露娜同人图Keep soaring发布",
+      "summary": "作者 Nnaly 于12月11日在 DeviantArt 发布露娜公主同人图《Keep soaring》，为其连续绘制露娜的第465天作品。",
+      "url": "https://www.deviantart.com/nnaly/art/Keep-soaring-1420356989",
+      "source": "deviantart.com",
+      "image": "img/2-11.jpg",
+      "tag": "同人绘画",
+      "subtag": "作者原帖",
+      "region": "online",
+      "section": "fan",
+      "origTitle": "Keep soaring",
+      "sourceDate": "2026-12-11"
     }
   ]
 }
