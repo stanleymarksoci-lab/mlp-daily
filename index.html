@@ -67,8 +67,6 @@ body.light .tabs{background:#fff}
 .toc-head h2{margin:0;font-size:20px}
 .toc-head span{color:var(--dim);font-size:13px}
 .toc-head .chev{margin-left:auto;color:var(--mut);transition:.2s;font-size:15px}
-.toccard.closed .chev{transform:rotate(180deg)}
-.toccard.closed .toc{display:none}
 .toc{margin:10px 0 6px;padding:0;list-style:none}
 .toc li{display:flex;align-items:center;gap:12px;padding:11px 2px;border-top:1px solid var(--line);cursor:pointer;font-size:15.5px;line-height:1.5}
 .toc li:first-child{border-top:none}
@@ -114,8 +112,6 @@ body.light .seg button.on{background:var(--pink);color:#fff}
 .card h3{margin:8px 0;font-size:20px;line-height:1.45;font-weight:800;letter-spacing:0}
 .card.lead h3{font-size:24px}
 .sum{color:var(--mut);line-height:1.8;font-size:15.5px;margin:0}
-.card:not(.open) .extra{display:none}
-.card:not(.open) .sum{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .orig{color:var(--dim);font-size:14.5px;margin-top:12px}
 .info{margin-top:14px;background:var(--card2);border-radius:16px;padding:13px 16px;display:grid;gap:8px;font-size:15px;font-weight:600}
 body.light .info{background:#fdf2f8}
@@ -186,6 +182,41 @@ footer{text-align:center;color:var(--dim);font-size:13px;margin-top:34px;line-he
  .pn .val{font-size:15.5px}
 }
 .chev{display:inline-block;width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin:0 2px 3px 6px;vertical-align:middle;transition:transform .35s cubic-bezier(.4,0,.2,1)}.chev.up{transform:rotate(-135deg);margin-bottom:-1px}
+
+/* transitions & animation */
+@keyframes riseIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes gradFlow{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+#app.anim .card,#app.anim .headcard,#app.anim .toccard,#app.anim .issue,#app.anim .panel,#app.anim .prevnext,#app.anim .actions{animation:riseIn .5s cubic-bezier(.22,.8,.32,1) both}
+#app.anim .headcard{animation-delay:0s}
+.headcard{background-size:220% 220%;animation:gradFlow 14s ease infinite}
+#app.anim .headcard{animation:riseIn .5s cubic-bezier(.22,.8,.32,1) both,gradFlow 14s ease infinite}
+button,.btn,.tool,.chip,.tab,.golink,.pn,.issue,.toc li{transition:transform .18s ease,background .2s ease,color .2s ease,border-color .2s ease,box-shadow .25s ease,opacity .2s ease}
+button:active,.btn:active,.tool:active,.chip:active,.golink:active{transform:scale(.96)}
+.btn:hover,.tool:hover,.chip:hover{transform:translateY(-1px)}
+.issue:hover,.pn:hover{transform:translateY(-2px);box-shadow:0 14px 34px rgba(0,0,0,.4)}
+body.light .issue:hover,body.light .pn:hover{box-shadow:0 12px 28px rgba(214,51,132,.18)}
+.card .cover{overflow:hidden}
+.card .cover img{transition:transform .6s cubic-bezier(.22,.8,.32,1)}
+.card:hover .cover img{transform:scale(1.04)}
+.starbtn:hover{transform:scale(1.1) rotate(8deg)}
+.mane img{transition:transform .3s ease}
+.mane img:hover{transform:translateY(-5px) scale(1.06)}
+.tagpanel{display:grid;grid-template-rows:0fr;opacity:0;padding-top:0;padding-bottom:0;margin-bottom:0;border-width:0;transition:grid-template-rows .38s cubic-bezier(.4,0,.2,1),opacity .3s ease,padding .38s ease,margin .38s ease}
+.tagpanel.open{display:grid;grid-template-rows:1fr;opacity:1;padding-top:14px;padding-bottom:14px;margin-bottom:12px;border-width:1px}
+.tagpanel>.chiprow{overflow:hidden;min-height:0}
+.toc{display:grid;grid-template-rows:1fr;transition:grid-template-rows .38s cubic-bezier(.4,0,.2,1),opacity .3s ease;opacity:1}
+.toccard.closed .toc{display:grid;grid-template-rows:0fr;opacity:0}
+.toc>li{overflow:hidden}
+.extra{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .4s cubic-bezier(.4,0,.2,1),opacity .3s ease}
+.card.open .extra{grid-template-rows:1fr;opacity:1}
+.extra-in{overflow:hidden;min-height:0}
+.sum{max-height:56px;overflow:hidden;transition:max-height .45s cubic-bezier(.4,0,.2,1)}
+.card.open .sum{max-height:420px}
+.loading{text-align:center;color:var(--mut);padding:44px 0;animation:fadeIn .3s ease both}
+@media (prefers-reduced-motion:reduce){
+ *,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
 </style></head><body>
 <div id="prog"></div>
 <div class="rainbow"></div>
@@ -202,7 +233,7 @@ footer{text-align:center;color:var(--dim);font-size:13px;margin-top:34px;line-he
 </div>
 <div id="toast"></div>
 <script>
-let DATA=null,view='daily',curIssue=0,curTag='全部',query='',dense=false;
+let INDEX=[],CACHE={},view='daily',curIssue=0,curTag='全部',query='',dense=false,animNext=true,loadingAll=false;
 let tagFilter='全部',favOnly=false,tagPanelOpen=false,tocOpen=true;
 let stars=new Set(JSON.parse(localStorage.getItem('mlp-stars')||'[]'));
 let readSet=new Set(JSON.parse(localStorage.getItem('mlp-read')||'[]'));
@@ -217,8 +248,22 @@ const todayStr=()=>{const t=new Date();return t.getFullYear()+'-'+String(t.getMo
 function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),2200)}
 function saveSet(k,s){try{localStorage.setItem(k,JSON.stringify([...s]))}catch(e){}}
 function markRead(url){if(!readSet.has(url)){readSet.add(url);saveSet('mlp-read',readSet);refreshReadUI()}}
+const curMeta=()=>INDEX[curIssue];
+const cur=()=>curMeta()?CACHE[curMeta().no]:null;
+function ensureIssue(no){
+ if(CACHE[no])return Promise.resolve(CACHE[no]);
+ return fetch('issues/'+no+'.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>CACHE[no]=d);
+}
+function ensureAll(){
+ if(INDEX.every(m=>CACHE[m.no]))return Promise.resolve();
+ if(loadingAll)return loadingAll;
+ loadingAll=INDEX.reduce((p,m)=>p.then(()=>ensureIssue(m.no)),Promise.resolve())
+   .then(()=>{loadingAll=false;if(view==='cats')render()})
+   .catch(()=>{loadingAll=false;toast('往期加载失败')});
+ return loadingAll;
+}
 function refreshReadUI(){
- const i=DATA&&DATA.issues[curIssue];if(!i)return;
+ const i=cur();if(!i)return;
  const n=i.items.filter(x=>readSet.has(x.url)).length;
  document.querySelectorAll('.readcount').forEach(el=>el.textContent='已读 '+n+'/'+i.items.length);
  document.querySelectorAll('.toc li').forEach(li=>li.classList.toggle('read',readSet.has(li.dataset.url)));
@@ -251,7 +296,7 @@ function cardHTML(x,opts){
  const orig=x.origTitle||x.enTitle||x.originalTitle||'';
  const place=x.place||x.location||'',time=x.time||x.when||'';
  const starred=stars.has(x.url);
- let h='<article class="card'+(lead?' lead':'')+(open?' open':'')+'" id="'+(opts.id||'')+'" data-url="'+esc(x.url)+'">';
+ let h='<article style="animation-delay:'+Math.min((opts.idx||0)*70,560)+'ms" class="card'+(lead?' lead':'')+(open?' open':'')+'" id="'+(opts.id||'')+'" data-url="'+esc(x.url)+'">';
  const cover=x.image||'img/fallback-rainbow.jpg';
  h+='<div class="cover"><img src="'+esc(cover)+'" loading="lazy" alt="">';
  h+=lead?'<span class="lead-badge">头条</span>':tagsHTML(x,false);
@@ -262,7 +307,7 @@ function cardHTML(x,opts){
  h+='<h3><a href="'+esc(x.url)+'" target="_blank" rel="noopener">'+esc(x.title)+'</a></h3>';
  h+='<p class="sum">'+esc(x.summary)+'</p>';
  if(place||time||orig){
-   h+='<div class="extra">';
+   h+='<div class="extra"><div class="extra-in">';
    if(place||time){
      h+='<div class="info">';
      if(place)h+='<div><span class="ic">📍</span>'+esc(place)+'</div>';
@@ -270,7 +315,7 @@ function cardHTML(x,opts){
      h+='</div>';
    }
    if(orig)h+='<div class="orig">'+esc(orig)+'</div>';
-   h+='</div>';
+   h+='</div></div>';
  }
  h+='<div class="foot">';
  if(lead){
@@ -284,9 +329,9 @@ function cardHTML(x,opts){
  return h;
 }
 function issueRow(x,n){
- return '<section class="issue'+(n===curIssue?' cur':'')+'" data-act="issue" data-arg="'+n+'">'
+ return '<section style="animation-delay:'+Math.min(n*60,480)+'ms" class="issue'+(n===curIssue?' cur':'')+'" data-act="issue" data-arg="'+n+'">'
   +'<div class="no"><small>第</small><b>'+x.no+'</b><small>期</small></div>'
-  +'<div class="mid"><div class="drow"><span class="d">'+md(x.date)+'</span><span class="r">'+wk(x.date)+' · '+x.items.length+' 条</span></div><div class="h">'+esc(x.headline)+'</div></div></section>';
+  +'<div class="mid"><div class="drow"><span class="d">'+md(x.date)+'</span><span class="r">'+wk(x.date)+' · '+(x.count!=null?x.count:x.items.length)+' 条</span></div><div class="h">'+esc(x.headline)+'</div></div></section>';
 }
 function maneHTML(){
  const m=[['pinkie','Pinkie Pie'],['twilight','Twilight Sparkle'],['rainbow','Rainbow Dash'],['rarity','Rarity'],['applejack','Applejack'],['fluttershy','Fluttershy']];
@@ -298,19 +343,19 @@ function toolbarHTML(cats){
   +'<button class="tool'+(favOnly?' on':'')+'" data-act="fav">☆ 收藏</button>'
   +'<div class="seg"><button class="'+(dense?'on':'')+'" data-act="dense" data-arg="1">≣ 快读</button>'
   +'<button class="'+(dense?'':'on')+'" data-act="dense" data-arg="0">▦ 图文</button></div></div>';
- if(tagPanelOpen){
-   h+='<div class="tagpanel open"><div class="chiprow">'
-     +cats.map(c=>'<button class="chip'+(tagFilter===c?' on':'')+'" data-act="tag" data-arg="'+esc(c)+'">'+esc(c)+'</button>').join('')
-     +'</div></div>';
- }
+ h+='<div class="tagpanel'+(tagPanelOpen?' open':'')+'"><div class="chiprow">'
+   +cats.map(c=>'<button class="chip'+(tagFilter===c?' on':'')+'" data-act="tag" data-arg="'+esc(c)+'">'+esc(c)+'</button>').join('')
+   +'</div></div>';
  return h;
 }
 function renderDaily(){
- const i=DATA.issues[curIssue],items=i.items;
+ const i=cur();
+ if(!i){ensureIssue(curMeta().no).then(()=>{if(view==='daily')render()});return '<div class="loading">加载本期…</div>'}
+ const items=i.items;
  const readN=items.filter(x=>readSet.has(x.url)).length;
  const chars=items.reduce((a,x)=>a+(x.title+x.summary).length,0)+(i.intro||'').length;
  const mins=Math.max(1,Math.round(chars/420));
- const ponyCount=DATA.issues.reduce((a,iss)=>a+iss.items.filter(x=>x.section==='convention'||String(x.category).includes('马展')).length,0);
+ const ponyCount=INDEX.reduce((a,m)=>a+(m.pony||0),0);
  let h='<section class="headcard"><div class="hc-top"><img src="pinkie.jpg" alt="Pinkie Pie"><div>'
   +'<div class="hc-meta">MLP 每日新闻 · 第 '+i.no+' 期'+(i.date===todayStr()?'<span class="today">今日</span>':'')+'</div>'
   +'<div class="hc-date">'+md(i.date)+'<small>'+wk(i.date)+'</small></div></div></div>'
@@ -335,8 +380,8 @@ function renderDaily(){
  const filtering=tagFilter!=='全部'||favOnly;
  if(filtering)h+='<div class="filter-note">筛选中：'+esc(favOnly?'收藏':tagFilter)+' · 共 '+shown.length+' 条 <button data-act="clearfilter">清除</button></div>';
  if(!shown.length)h+='<div class="empty">暂无此类消息。</div>';
- else {const hasLead=items.some(x=>x.lead);shown.forEach((o,idx)=>{h+=cardHTML(o.x,{lead:!filtering&&(hasLead?!!o.x.lead:idx===0),id:'item'+o.n,issueDate:i.date})});}
- const prev=DATA.issues[curIssue+1],next=DATA.issues[curIssue-1];
+ else {const hasLead=items.some(x=>x.lead);shown.forEach((o,idx)=>{h+=cardHTML(o.x,{lead:!filtering&&(hasLead?!!o.x.lead:idx===0),id:'item'+o.n,issueDate:i.date,idx})});}
+ const prev=INDEX[curIssue+1],next=INDEX[curIssue-1];
  h+='<div class="prevnext">'
   +(prev?'<div class="pn" data-act="issue" data-arg="'+(curIssue+1)+'"><div class="lab"><span class="arr">‹</span> 上一期</div><div class="val">第 '+prev.no+' 期 · '+md(prev.date)+'</div></div>'
         :'<div class="pn"><div class="lab">上一期</div><div class="val">已是第一期</div></div>')
@@ -344,13 +389,14 @@ function renderDaily(){
         :'<div class="pn right" data-act="go" data-arg="arch"><div class="lab">🏛</div><div class="val">已是最新一期 ·<br>往档案馆</div></div>')
   +'</div>';
  h+=maneHTML()+'<p class="blessing">愿友谊常伴左右，明日再会。</p>';
- h+='<div class="arch-head"><h2>🗄 馆藏目录 · 共 '+DATA.issues.length+' 期</h2>'
+ h+='<div class="arch-head"><h2>🗄 馆藏目录 · 共 '+INDEX.length+' 期</h2>'
   +'<button class="btn" data-act="go" data-arg="arch">🏛 档案馆</button></div>';
- h+=DATA.issues.map((x,n)=>issueRow(x,n)).join('');
+ h+=INDEX.map((x,n)=>issueRow(x,n)).join('');
  return h;
 }
 function renderCats(){
- const all=DATA.issues.flatMap(iss=>iss.items.map(it=>({...it,issueDate:iss.date})));
+ if(!INDEX.every(m=>CACHE[m.no])){ensureAll();return '<div class="loading">加载往期…</div>'}
+ const all=INDEX.flatMap(m=>CACHE[m.no].items.map(it=>({...it,issueDate:m.date})));
  const tags=PRESET.filter(t=>t==='全部'||all.some(x=>x.category===t)||(t==='线下马展'&&all.some(x=>String(x.category).includes('线下马展'))));
  if(curTag==='线下马展'&&!tags.includes('线下马展'))tags.push('线下马展');
  let items=curTag==='全部'?all:curTag==='线下马展'?all.filter(x=>x.section==='convention'||String(x.category).includes('马展')):all.filter(x=>x.category===curTag);
@@ -365,16 +411,16 @@ function renderCats(){
  if(tagFilter!=='全部')shown=shown.filter(x=>x.category===tagFilter);
  h+='<div class="filter-note">共 '+shown.length+' 条</div>';
  if(!shown.length)h+='<div class="empty">暂无此类消息。</div>';
- else shown.forEach((x,n)=>{h+=cardHTML(x,{id:'citem'+n,issueDate:x.issueDate})});
+ else shown.forEach((x,n)=>{h+=cardHTML(x,{id:'citem'+n,issueDate:x.issueDate,idx:n})});
  return h;
 }
 function renderArch(){
- const all=DATA.issues.flatMap(iss=>iss.items);
- const cats=new Set(all.map(x=>x.category)).size;
+ const total=INDEX.reduce((a,m)=>a+(m.count||0),0);
+ const cats=new Set(INDEX.flatMap(m=>m.categories||[])).size;
  let h='<section class="panel"><h2>🏛 档案馆</h2><p class="sum">历期日报在此归档，按年月整理。点任意一期即可翻阅。</p>'
-  +'<div class="stats"><div><b>'+DATA.issues.length+'</b>期日报</div><div><b>'+all.length+'</b>条消息</div><div><b>'+cats+'</b>个分类</div></div></section>';
+  +'<div class="stats"><div><b>'+INDEX.length+'</b>期日报</div><div><b>'+total+'</b>条消息</div><div><b>'+cats+'</b>个分类</div></div></section>';
  let last='';
- DATA.issues.forEach((x,n)=>{
+ INDEX.forEach((x,n)=>{
    const ym=x.date.slice(0,7);
    if(ym!==last){h+='<h3 class="ym">📅 '+ym.replace('-',' 年 ')+' 月</h3>';last=ym}
    h+=issueRow(x,n);
@@ -383,15 +429,17 @@ function renderArch(){
  return h;
 }
 function render(){
- if(!DATA)return;
+ if(!INDEX.length)return;
+ const app=document.getElementById('app');
+ app.classList.toggle('anim',animNext);animNext=false;
  document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.dataset.v===view));
  document.body.classList.toggle('dense',dense);
- document.getElementById('app').innerHTML=view==='daily'?renderDaily():view==='cats'?renderCats():renderArch();
+ app.innerHTML=view==='daily'?renderDaily():view==='cats'?renderCats():renderArch();
  const q=document.getElementById('q');
  if(q){q.addEventListener('input',()=>{query=q.value;const pos=q.selectionStart;render();const nq=document.getElementById('q');if(nq){nq.focus();nq.setSelectionRange(pos,pos)}})}
 }
 function copyIssue(){
- const i=DATA.issues[curIssue];
+ const i=cur();if(!i)return;
  const text='🎈 MLP 每日新闻 · 第'+i.no+'期（'+md(i.date)+'）\n'+i.headline+'\n\n'
   +i.items.map((x,n)=>(n+1)+'. '+x.title+'\n'+x.url).join('\n')
   +'\n\nhttps://mlp.joeypocket.cv/';
@@ -405,23 +453,31 @@ function fallbackCopy(text,done){
 }
 function loadData(announce){
  return fetch('data.json?t='+Date.now()).then(r=>r.json()).then(d=>{
-   DATA=d;if(curIssue>=d.issues.length)curIssue=0;render();
+   if(d.issues){ // legacy full format
+     INDEX=d.issues.map(iss=>({no:iss.no,date:iss.date,headline:iss.headline,count:iss.items.length,categories:[...new Set(iss.items.map(x=>x.category))],pony:iss.items.filter(x=>x.section==='convention'||String(x.category).includes('马展')).length}));
+     d.issues.forEach(iss=>CACHE[iss.no]=iss);
+   }else{
+     INDEX=d.index||[];if(d.latest)CACHE[d.latest.no]=d.latest;
+   }
+   if(curIssue>=INDEX.length)curIssue=0;
+   if(view==='cats')ensureAll();
+   render();
    if(announce)toast('已是最新一期');
  }).catch(()=>{if(announce)toast('刷新失败')});
 }
 document.addEventListener('click',e=>{
  const el=e.target.closest('[data-act]');if(!el)return;
  const act=el.dataset.act,arg=el.dataset.arg;
- if(act==='go'){view=arg;tagFilter='全部';render();scrollTo({top:0,behavior:'smooth'})}
- else if(act==='issue'){curIssue=+arg;view='daily';tagFilter='全部';favOnly=false;render();scrollTo({top:0,behavior:'smooth'})}
+ if(act==='go'){view=arg;tagFilter='全部';animNext=true;render();scrollTo({top:0,behavior:'smooth'})}
+ else if(act==='issue'){curIssue=+arg;view='daily';tagFilter='全部';favOnly=false;animNext=true;render();scrollTo({top:0,behavior:'smooth'})}
  else if(act==='cat'){curTag=arg;tagFilter='全部';render()}
  else if(act==='tag'){tagFilter=arg;render()}
- else if(act==='tagpanel'){const c=el.querySelector('.chev');if(c)c.classList.toggle('up');tagPanelOpen=!tagPanelOpen;setTimeout(render,180)}
+ else if(act==='tagpanel'){tagPanelOpen=!tagPanelOpen;const c=el.querySelector('.chev');if(c)c.classList.toggle('up',tagPanelOpen);const p=document.querySelector('.tagpanel');if(p)p.classList.toggle('open',tagPanelOpen)}
  else if(act==='fav'){favOnly=!favOnly;render()}
  else if(act==='dense'){dense=arg==='1';render()}
  else if(act==='clearfilter'){tagFilter='全部';favOnly=false;render()}
- else if(act==='toc'){const c=el.querySelector('.chev');if(c)c.classList.toggle('up');tocOpen=!tocOpen;setTimeout(render,180)}
- else if(act==='pony'){view='cats';curTag='线下马展';tagFilter='全部';render();scrollTo({top:0,behavior:'smooth'})}
+ else if(act==='toc'){tocOpen=!tocOpen;const c=el.querySelector('.chev');if(c)c.classList.toggle('up',tocOpen);el.closest('.toccard').classList.toggle('closed',!tocOpen)}
+ else if(act==='pony'){view='cats';curTag='线下马展';tagFilter='全部';animNext=true;render();scrollTo({top:0,behavior:'smooth'})}
  else if(act==='copy'){copyIssue()}
  else if(act==='refresh'){loadData(true)}
  else if(act==='star'){
@@ -461,7 +517,7 @@ addEventListener('scroll',()=>{
 });
 function topSearch(){
  query=document.getElementById('topq').value.trim();
- view='cats';curTag='全部';tagFilter='全部';render();scrollTo({top:0,behavior:'smooth'});
+ view='cats';curTag='全部';tagFilter='全部';animNext=true;render();scrollTo({top:0,behavior:'smooth'});
 }
 document.getElementById('topSearchBtn').addEventListener('click',topSearch);
 document.getElementById('topq').addEventListener('keydown',e=>{if(e.key==='Enter')topSearch()});
