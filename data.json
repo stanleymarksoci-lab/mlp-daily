@@ -7,42 +7,52 @@
       "intro": "本期所记，以社区与同人为主：TrotCon Online 于12月12日至13日在线举行，美国弗吉尼亚州卡尔佩珀将于12月13日举办卡牌社区活动，G6 官方新曲亦已发布。",
       "items": [
         {
+          "category": "官方音乐",
+          "title": "G6官方新曲Something Different发布",
+          "summary": "G6 官方歌曲《Something Different（Nightmare Edit）》已于12月11日发布，并同步推出伴奏版本。该曲为柔柔歌曲《Listen To Your Heart》的混音版本。",
+          "url": "https://www.youtube.com/watch?v=SRmUsFyksR8",
+          "source": "youtube.com",
+          "image": "img/2-2.jpg",
+          "tag": "官方音乐",
+          "subtag": "G6新曲",
+          "region": "online",
+          "section": "official",
+          "origTitle": "Something Different (Nightmare Edit)",
+          "sourceDate": "2026-12-11",
+          "lead": true
+        },
+        {
           "category": "社区资讯·国外",
           "title": "TrotCon线上马展日程公布并已开幕",
           "summary": "TrotCon Online 2026 的活动日程已经公布，开幕式于12月12日美东时间14时举行，活动持续至12月13日，参与者可经主办方 Discord 服务器参加。此为国外主办的线上马展，并非线下会场活动。",
           "url": "https://bsky.app/profile/trotcon.bsky.social/post/3n4gluy6pjs2o",
-          "source": "bsky.app"
+          "source": "bsky.app",
+          "tag": "线上马展",
+          "subtag": "TrotCon",
+          "region": "online",
+          "section": "convention",
+          "place": "线上（Discord）",
+          "time": "12月12日14:00 ET开幕，至12月13日",
+          "eventDate": "2026-12-12",
+          "origTitle": "TrotCon Online 2026 Schedule",
+          "sourceDate": null,
+          "image": "img/2-trotcon.jpg"
         },
         {
           "category": "线下马展·国外",
           "title": "卡尔佩珀Pony Day卡牌活动12月13日举行",
           "summary": "美国弗吉尼亚州卡尔佩珀（Culpeper）将于12月13日13时至16时在 Collector’s Den（206 S Main St, Suite 101）举办 My Little Pony 卡牌游戏社区活动 Pony Day，免费入场，内容包括休闲对局、卡牌交换与收藏展示。",
           "url": "https://culpeperdowntown.com/facebook-event/my-little-pony-tcg-pony-day-12-13-26-collectors-den/",
-          "source": "culpeperdowntown.com"
-        },
-        {
-          "category": "官方音乐",
-          "title": "G6官方新曲Something Different发布",
-          "summary": "G6 官方歌曲《Something Different（Nightmare Edit）》已于12月11日发布，并同步推出伴奏版本。该曲为柔柔歌曲《Listen To Your Heart》的混音版本。",
-          "url": "https://www.youtube.com/watch?v=SRmUsFyksR8",
-          "source": "youtube.com",
-          "image": "img/2-2.jpg"
-        },
-        {
-          "category": "同人漫画·国外",
-          "title": "同人漫画三篇12月12日更新",
-          "summary": "Equestria Daily 于12月12日汇总三篇同人漫画：《Just a Joke》《Applejack #104》与《Adork - Can Do Attitude》，并附各篇原帖链接。",
-          "url": "https://www.equestriadaily.com/2026/12/comics-just-joke-applejack-104-adork.html",
-          "source": "equestriadaily.com",
-          "image": "img/2-3.jpg"
-        },
-        {
-          "category": "同人绘画·国外",
-          "title": "同人绘画画廊第5662期更新",
-          "summary": "Equestria Daily 的同人绘画画廊 Drawfriend Stuff 更新至第5662期，本期以蝙蝠小马为开篇，汇总近期社区绘画作品及作者原帖。",
-          "url": "https://www.equestriadaily.com/2026/12/drawfriend-stuff-pony-art-gallery-5662.html",
-          "source": "equestriadaily.com",
-          "image": "img/2-4.jpg"
+          "source": "culpeperdowntown.com",
+          "tag": "线下马展",
+          "subtag": "卡牌活动",
+          "region": "overseas",
+          "section": "convention",
+          "place": "美国弗吉尼亚州卡尔佩珀 Collector’s Den",
+          "time": "13:00–16:00，免费入场",
+          "eventDate": "2026-12-13",
+          "origTitle": "My Little Pony TCG: Pony Day 12.13.26 @Collector’s Den",
+          "sourceDate": "2026-12-12"
         },
         {
           "category": "社区资讯·国外",
@@ -50,7 +60,41 @@
           "summary": "Equestria Daily 于12月12日公布2026年11月小马同人视频十佳榜单，汇总该月社区视频作品。",
           "url": "https://www.equestriadaily.com/2026/12/the-top-10-pony-videos-of-november-2026.html",
           "source": "equestriadaily.com",
-          "image": "img/2-5.jpg"
+          "image": "img/2-5.jpg",
+          "tag": "社区资讯",
+          "subtag": "视频榜单",
+          "region": "online",
+          "section": "community",
+          "origTitle": "The Top 10 Pony Videos of November 2026",
+          "sourceDate": "2026-12-12"
+        },
+        {
+          "category": "同人漫画·国外",
+          "title": "同人漫画三篇12月12日更新",
+          "summary": "Equestria Daily 于12月12日汇总三篇同人漫画：《Just a Joke》《Applejack #104》与《Adork - Can Do Attitude》，并附各篇原帖链接。",
+          "url": "https://www.equestriadaily.com/2026/12/comics-just-joke-applejack-104-adork.html",
+          "source": "equestriadaily.com",
+          "image": "img/2-3.jpg",
+          "tag": "同人漫画",
+          "subtag": "EQD合辑",
+          "region": "online",
+          "section": "fan",
+          "origTitle": "Comics: Just a Joke / Applejack #104 / Adork - Can Do Attitude",
+          "sourceDate": "2026-12-12"
+        },
+        {
+          "category": "同人绘画·国外",
+          "title": "同人绘画画廊第5662期更新",
+          "summary": "Equestria Daily 的同人绘画画廊 Drawfriend Stuff 更新至第5662期，本期以蝙蝠小马为开篇，汇总近期社区绘画作品及作者原帖。",
+          "url": "https://www.equestriadaily.com/2026/12/drawfriend-stuff-pony-art-gallery-5662.html",
+          "source": "equestriadaily.com",
+          "image": "img/2-4.jpg",
+          "tag": "同人绘画",
+          "subtag": "画廊合辑",
+          "region": "online",
+          "section": "fan",
+          "origTitle": "Drawfriend Stuff (Pony Art Gallery) #5662",
+          "sourceDate": "2026-12-12"
         }
       ]
     },
@@ -66,7 +110,13 @@
           "summary": "《明日方舟》与《小马宝莉》的联动将于12月17日在国际服开启。此次共有三套联动时装，每套售价18 Originite Prime，另有三款付费礼包与免费登录奖励。",
           "url": "https://www.gamermir.com/arknights/articles/arknights-my-little-pony-collab",
           "source": "gamermir.com",
-          "image": "img/0.jpg"
+          "image": "img/0.jpg",
+          "tag": "明日方舟联动",
+          "region": "overseas",
+          "section": "collab",
+          "origTitle": "Arknights x My Little Pony Collab: Date, Skins & Rewards",
+          "sourceDate": null,
+          "lead": true
         },
         {
           "category": "联动活动·国外",
@@ -74,14 +124,25 @@
           "summary": "联动活动“友谊签到”的相关消息已于12月11日更新，内容据官方运营通知及英文账号动态整理。",
           "url": "https://www.gachahaven.com/arknights/blog/my-little-pony-collab",
           "source": "gachahaven.com",
-          "image": "img/1.jpg"
+          "image": "img/1.jpg",
+          "tag": "明日方舟联动",
+          "region": "overseas",
+          "section": "collab",
+          "origTitle": "Arknights x My Little Pony collab | Friendship Sign-In | GachaHaven",
+          "sourceDate": null
         },
         {
           "category": "联动活动·国外",
           "title": "心动小镇联动二期至12月27日",
           "summary": "《心动小镇》与《小马宝莉》的二期联动将持续至12月27日。宇宙公主与月亮公主主题装扮此次回归，另新增 Mistmane、Photo Finish 连体衣套装及两辆载具。",
           "url": "https://www.back2gaming.com/games/heartopias-my-little-pony-collab-returns-with-celestia-and-luna-outfits-through-december-27/",
-          "source": "back2gaming.com"
+          "source": "back2gaming.com",
+          "tag": "心动小镇联动",
+          "region": "unknown",
+          "section": "collab",
+          "origTitle": "Heartopia's My Little Pony Collab Returns With Celestia and Luna Outfits Through December 27",
+          "sourceDate": null,
+          "image": "img/1-heartopia.jpg"
         },
         {
           "category": "官方漫画·国外",
@@ -89,21 +150,38 @@
           "summary": "BOOM Studios 出版的 G4 漫画《友谊是魔法》第2期将于12月23日发售。本期开篇，柔柔将直面一只巨型蜘蛛。",
           "url": "https://egamers.io/fluttershy-faces-a-giant-spider-in-my-little-pony-friendship-is-magic-2-out-december-23/",
           "source": "egamers.io",
-          "image": "img/3.jpg"
+          "image": "img/3.jpg",
+          "tag": "官方漫画",
+          "region": "unknown",
+          "section": "official",
+          "origTitle": "Fluttershy Faces A Giant Spider In My Little Pony: Friendship Is Magic #2, Out December 23 - EGamers.io - P2E NFT Games Portal",
+          "sourceDate": null
         },
         {
           "category": "联动活动·国内",
           "title": "中文服心动小镇联动返场热议",
           "summary": "应玩家返场呼声，《心动小镇》二期联动已经开启。玩家可与宇宙公主、月亮公主一同拯救和谐之树，收集友谊之火，并领取 M6 纽扣玩偶等免费奖励。",
           "url": "https://news.17173.com/content/11232026/110112553.shtml",
-          "source": "17173.com"
+          "source": "17173.com",
+          "tag": "心动小镇联动",
+          "region": "domestic",
+          "section": "collab",
+          "origTitle": "发展家们，可还记得去年夏天那道横跨鲸鱼岛的彩虹滑梯吗？_游戏新闻_17173.com中国游戏门户站",
+          "sourceDate": null,
+          "image": "img/1-17173.jpg"
         },
         {
           "category": "社区资讯·国外",
           "title": "EQD曝光BOOM!漫画第4期",
           "summary": "Equestria Daily 公布了 BOOM Studios 漫画第4期的相关信息。该期由 Seanan McGuire 编剧、Amy Mebberson 作画，“The Book of Friendship”篇章将在此迎来结局。",
           "url": "https://www.equestriadaily.com/2026/11/boom-studios-my-little-pony-friendship.html?m=1",
-          "source": "equestriadaily.com"
+          "source": "equestriadaily.com",
+          "tag": "社区资讯",
+          "region": "online",
+          "section": "community",
+          "origTitle": "Boom! Studios My Little Pony: Friendship is Magic Comic #4 Revealed",
+          "sourceDate": "2026-11",
+          "image": "img/1-eqdboom.jpg"
         },
         {
           "category": "同人漫画·国外",
@@ -111,7 +189,12 @@
           "summary": "下一代同人作品《Friendship is Heaven》更新了“意外惊喜”一篇，并附 Nathalia、Noëlle 等角色的家族设定。",
           "url": "https://www.deviantart.com/bluesentrystorm65/art/MLP%3A-FIH-%28Next-Gen%29-%7C%7C-What-An-Unexpected-Suprise%21-1410197204",
           "source": "deviantart.com",
-          "image": "img/6.jpg"
+          "image": "img/6.jpg",
+          "tag": "下一代同人",
+          "region": "online",
+          "section": "fan",
+          "origTitle": "MLP: FIH (Next Gen) || What An Unexpected Suprise!",
+          "sourceDate": null
         },
         {
           "category": "同人绘画·国外",
@@ -119,7 +202,12 @@
           "summary": "AU 同人图《The Final Battle》以决战为题，汇集了 Mane Five、Starlight Glimmer 等角色。",
           "url": "https://www.deviantart.com/fastcoolswag/art/MLP-AU%3A-The-Final-Battle-1409490011",
           "source": "deviantart.com",
-          "image": "img/7.jpg"
+          "image": "img/7.jpg",
+          "tag": "同人绘画",
+          "region": "online",
+          "section": "fan",
+          "origTitle": "MLP AU: The Final Battle",
+          "sourceDate": null
         },
         {
           "category": "同人漫画·国外",
@@ -127,7 +215,12 @@
           "summary": "同人漫画《Fusion of the Fusions 3》第49页已经更新。暴风雨之夜，众人退入坎特洛特城堡避雨，年幼的人类王子心中生出一个疑问。",
           "url": "https://www.deviantart.com/bigonionbean/art/MLP%3A-Fusion-of-the-Fusions-3-Pg-49-by-mlp-cam-co-1408364947",
           "source": "deviantart.com",
-          "image": "img/8.jpg"
+          "image": "img/8.jpg",
+          "tag": "同人漫画",
+          "region": "online",
+          "section": "fan",
+          "origTitle": "MLP: Fusion of the Fusions 3 Pg 49 by mlp-cam-co",
+          "sourceDate": null
         }
       ]
     }
