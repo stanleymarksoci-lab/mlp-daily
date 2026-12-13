@@ -185,6 +185,7 @@ footer{text-align:center;color:var(--dim);font-size:13px;margin-top:34px;line-he
  .golink{padding:11px 16px}
  .pn .val{font-size:15.5px}
 }
+.chev{display:inline-block;width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin:0 2px 3px 6px;vertical-align:middle;transition:transform .2s}.chev.up{transform:rotate(-135deg);margin-bottom:-1px}
 </style></head><body>
 <div id="prog"></div>
 <div class="rainbow"></div>
@@ -275,7 +276,7 @@ function cardHTML(x,opts){
  if(lead){
    h+='<button class="starbtn favpill'+(starred?' on':'')+'" data-act="star" data-url="'+esc(x.url)+'">'+(starred?'★':'☆')+' 收藏</button>';
  }else{
-   h+='<button class="expand" data-act="expand">'+(open?'收起 ∧':'展开 ∨')+'</button>';
+   h+='<button class="expand" data-act="expand">'+(open?'收起 <span class="chev up"></span>':'展开 <span class="chev"></span>')+'</button>';
    h+='<button class="starbtn'+(starred?' on':'')+'" data-act="star" data-url="'+esc(x.url)+'" title="收藏">'+(starred?'★':'☆')+'</button>';
  }
  h+='<a class="golink" href="'+esc(x.url)+'" target="_blank" rel="noopener" data-act="golink" data-url="'+esc(x.url)+'">跳转查询 ↗</a>';
@@ -432,14 +433,14 @@ document.addEventListener('click',e=>{
  }
  else if(act==='expand'){
    const card=el.closest('.card');card.classList.toggle('open');
-   el.textContent=card.classList.contains('open')?'收起 ∧':'展开 ∨';
+   el.innerHTML=card.classList.contains('open')?'收起 <span class="chev up"></span>':'展开 <span class="chev"></span>';
    if(card.classList.contains('open'))markRead(card.dataset.url);
  }
  else if(act==='golink'){markRead(el.dataset.url)}
  else if(act==='jump'){
    tagFilter='全部';favOnly=false;render();
    const card=document.getElementById('item'+arg);
-   if(card){card.classList.add('open');const ex=card.querySelector('.expand');if(ex)ex.textContent='收起 ∧';
+   if(card){card.classList.add('open');const ex=card.querySelector('.expand');if(ex)ex.innerHTML='收起 <span class="chev up"></span>';
      markRead(card.dataset.url);card.scrollIntoView({behavior:'smooth',block:'start'})}
  }
 });
