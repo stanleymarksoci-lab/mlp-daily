@@ -323,7 +323,7 @@ function renderDaily(){
   +'</div>';
  h+='<div class="updated">方才更新 · '+i.date.replace(/-/g,'年').replace(/年(\d+)年/,'年$1月')+'日</div>';
  h+='<section class="toccard'+(tocOpen?'':' closed')+'"><div class="toc-head" data-act="toc"><h2>今日要点</h2>'
-  +'<span>点按直达 · <span class="readcount">已读 '+readN+'/'+items.length+'</span></span><span class="chev">∧</span></div>'
+  +'<span>点按直达 · <span class="readcount">已读 '+readN+'/'+items.length+'</span></span><span class="chev up"></span></div>'
   +'<ol class="toc">'+items.map((x,n)=>'<li data-act="jump" data-arg="'+n+'" data-url="'+esc(x.url)+'" class="'+(readSet.has(x.url)?'read':'')+'">'
   +'<span class="num" style="color:'+NUMCOLORS[n%NUMCOLORS.length]+'">'+(n+1)+'</span><span>'+esc(x.title)+'</span><span class="ck">✓</span></li>').join('')
   +'</ol></section>';
