@@ -223,14 +223,16 @@ function refreshReadUI(){
 }
 function itemTags(x){
  const parts=String(x.category||'').split('·').filter(Boolean);
+ const main=x.tag||parts[0]||'';
  const tags=[];
- if(parts[0])tags.push({t:parts[0],c:'main '+(parts[0].includes('同人')?'pink':parts[0].includes('官方')?'purple':'')});
+ if(main)tags.push({t:main,c:'main '+(main.includes('同人')?'pink':main.includes('官方')?'purple':'')});
  const subs=x.tags||(x.subtag?[x.subtag]:[]);
- subs.forEach(s=>{if(s&&s!==parts[0])tags.push({t:s,c:''})});
- if(parts[1])tags.push({t:parts[1],c:''});
+ subs.forEach(s=>{if(s&&s!==main)tags.push({t:s,c:''})});
+ const regionLabel={online:'线上',overseas:'国外',domestic:'国内'}[x.region]||parts[1]||'';
+ if(regionLabel&&regionLabel!==main)tags.push({t:regionLabel,c:''});
  let status=x.status||'';
- if(!status&&(x.date||x.time)){
-   const when=String(x.date||x.time).slice(0,10);
+ if(!status&&(x.eventDate||x.date)){
+   const when=String(x.eventDate||x.date).slice(0,10);
    if(/^\d{4}-\d{2}-\d{2}$/.test(when))status=when>=todayStr()?'即将举办':'已举办';
  }
  if(status)tags.push({t:status,c:'status'+(status==='已举办'?' done':'')});
@@ -243,7 +245,7 @@ function tagsHTML(x,inline){
 function cardHTML(x,opts){
  opts=opts||{};
  const lead=!!opts.lead,open=lead||!!opts.open;
- const date=x.date||opts.issueDate||'';
+ const date=('sourceDate' in x)?(x.sourceDate||''):(x.date||opts.issueDate||'');
  const orig=x.origTitle||x.enTitle||x.originalTitle||'';
  const place=x.place||x.location||'',time=x.time||x.when||'';
  const starred=stars.has(x.url);
@@ -307,7 +309,7 @@ function renderDaily(){
  const readN=items.filter(x=>readSet.has(x.url)).length;
  const chars=items.reduce((a,x)=>a+(x.title+x.summary).length,0)+(i.intro||'').length;
  const mins=Math.max(1,Math.round(chars/420));
- const ponyCount=DATA.issues.reduce((a,iss)=>a+iss.items.filter(x=>String(x.category).includes('线下马展')).length,0);
+ const ponyCount=DATA.issues.reduce((a,iss)=>a+iss.items.filter(x=>x.section==='convention'||String(x.category).includes('马展')).length,0);
  let h='<section class="headcard"><div class="hc-top"><img src="pinkie.jpg" alt="Pinkie Pie"><div>'
   +'<div class="hc-meta">MLP 每日新闻 · 第 '+i.no+' 期'+(i.date===todayStr()?'<span class="today">今日</span>':'')+'</div>'
   +'<div class="hc-date">'+md(i.date)+'<small>'+wk(i.date)+'</small></div></div></div>'
@@ -332,7 +334,7 @@ function renderDaily(){
  const filtering=tagFilter!=='全部'||favOnly;
  if(filtering)h+='<div class="filter-note">筛选中：'+esc(favOnly?'收藏':tagFilter)+' · 共 '+shown.length+' 条 <button data-act="clearfilter">清除</button></div>';
  if(!shown.length)h+='<div class="empty">暂无此类消息。</div>';
- else shown.forEach((o,idx)=>{h+=cardHTML(o.x,{lead:!filtering&&idx===0,id:'item'+o.n,issueDate:i.date})});
+ else {const hasLead=items.some(x=>x.lead);shown.forEach((o,idx)=>{h+=cardHTML(o.x,{lead:!filtering&&(hasLead?!!o.x.lead:idx===0),id:'item'+o.n,issueDate:i.date})});}
  const prev=DATA.issues[curIssue+1],next=DATA.issues[curIssue-1];
  h+='<div class="prevnext">'
   +(prev?'<div class="pn" data-act="issue" data-arg="'+(curIssue+1)+'"><div class="lab"><span class="arr">‹</span> 上一期</div><div class="val">第 '+prev.no+' 期 · '+md(prev.date)+'</div></div>'
@@ -350,7 +352,7 @@ function renderCats(){
  const all=DATA.issues.flatMap(iss=>iss.items.map(it=>({...it,issueDate:iss.date})));
  const tags=PRESET.filter(t=>t==='全部'||all.some(x=>x.category===t)||(t==='线下马展'&&all.some(x=>String(x.category).includes('线下马展'))));
  if(curTag==='线下马展'&&!tags.includes('线下马展'))tags.push('线下马展');
- let items=curTag==='全部'?all:curTag==='线下马展'?all.filter(x=>String(x.category).includes('线下马展')):all.filter(x=>x.category===curTag);
+ let items=curTag==='全部'?all:curTag==='线下马展'?all.filter(x=>x.section==='convention'||String(x.category).includes('马展')):all.filter(x=>x.category===curTag);
  if(query)items=items.filter(x=>(x.title+x.summary).includes(query));
  if(favOnly)items=items.filter(x=>stars.has(x.url));
  let h='<section class="panel"><h2>🏷 分类查阅</h2><p class="sum">跨期查阅同一类消息，线下马展可在此集中查看。</p>'
