@@ -3,9 +3,24 @@
   "latest": {
     "no": 2,
     "date": "2026-12-13",
-    "headline": "TrotCon线上马展本周末开启",
-    "intro": "本期所记，兼及官方、联动与同人：TrotCon Online 于12月12日至13日在线举行，G6 官方新曲与卡游圣诞卡牌相继推出，普吉岛商场集章活动将于12月15日开始。",
+    "headline": "G6官方新曲发布，明日方舟联动将启",
+    "intro": "本期所记，兼及官方、联动与同人：G6 官方新曲与卡游圣诞卡牌相继推出，《明日方舟》联动将于12月17日开启，普吉岛商场集章活动12月15日开始；TrotCon Online 已于12月12日至13日在线举行。",
     "items": [
+      {
+        "category": "官方音乐",
+        "title": "G6官方新曲Something Different发布",
+        "summary": "G6 官方歌曲《Something Different（Nightmare Edit）》已于12月11日发布，并同步推出伴奏版本。该曲为柔柔歌曲《Listen To Your Heart》的混音版本，官方 Instagram 同日亦发布了该曲。",
+        "url": "https://www.youtube.com/watch?v=SRmUsFyksR8",
+        "source": "youtube.com",
+        "image": "img/2-lead-twilight.jpg",
+        "tag": "官方音乐",
+        "subtag": "G6新曲",
+        "region": "online",
+        "section": "official",
+        "origTitle": "Something Different (Nightmare Edit)",
+        "sourceDate": "2026-12-11",
+        "lead": true
+      },
       {
         "category": "线上马展",
         "title": "TrotCon线上马展日程公布并已开幕",
@@ -21,22 +36,7 @@
         "time": "12月12日14:00 ET开幕，至12月13日",
         "eventDate": "2026-12-12",
         "origTitle": "TrotCon Online 2026 Schedule",
-        "sourceDate": null,
-        "lead": true
-      },
-      {
-        "category": "官方音乐",
-        "title": "G6官方新曲Something Different发布",
-        "summary": "G6 官方歌曲《Something Different（Nightmare Edit）》已于12月11日发布，并同步推出伴奏版本。该曲为柔柔歌曲《Listen To Your Heart》的混音版本，官方 Instagram 同日亦发布了该曲。",
-        "url": "https://www.youtube.com/watch?v=SRmUsFyksR8",
-        "source": "youtube.com",
-        "image": "img/2-lead-twilight.jpg",
-        "tag": "官方音乐",
-        "subtag": "G6新曲",
-        "region": "online",
-        "section": "official",
-        "origTitle": "Something Different (Nightmare Edit)",
-        "sourceDate": "2026-12-11"
+        "sourceDate": null
       },
       {
         "category": "官方玩具·国外",
@@ -179,7 +179,7 @@
     {
       "no": 2,
       "date": "2026-12-13",
-      "headline": "TrotCon线上马展本周末开启",
+      "headline": "G6官方新曲发布，明日方舟联动将启",
       "count": 11,
       "categories": [
         "同人漫画·国外",
