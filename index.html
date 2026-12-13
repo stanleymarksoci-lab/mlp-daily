@@ -23,11 +23,11 @@ button{font-family:inherit;cursor:pointer}
 a{color:inherit;text-decoration:none}
 #prog{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--pink),#a78bfa);width:0;z-index:99}
 
-/* brand */
-.brand{display:flex;align-items:center;gap:12px;padding:4px 2px 14px}
-.brand img{width:46px;height:46px;border-radius:50%;object-fit:cover;border:3px solid var(--pink);flex:none}
-.brand h1{margin:0;font-size:20px;font-weight:800;letter-spacing:0}
-.brand p{margin:2px 0 0;font-size:12.5px;color:var(--mut)}
+/* top search */
+.topsearch{display:flex;gap:10px;margin-bottom:12px}
+.topsearch input{flex:1;min-width:0;border:1px solid var(--line);border-radius:999px;padding:13px 20px;background:var(--card);color:var(--ink);font-size:15px;outline:none;font-family:inherit}
+.topsearch input::placeholder{color:var(--dim)}
+.topsearch button{flex:none;border:none;border-radius:999px;padding:13px 26px;font-size:15.5px;font-weight:800;color:#fff;background:linear-gradient(120deg,#ff7eb3,var(--pink2));box-shadow:0 8px 20px rgba(255,95,162,.35)}
 
 /* tabs */
 .tabs{display:flex;background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:5px;gap:4px;box-shadow:var(--shadow)}
@@ -113,7 +113,7 @@ body.light .seg button.on{background:var(--pink);color:#fff}
 .card h3{margin:8px 0;font-size:20px;line-height:1.45;font-weight:800;letter-spacing:0}
 .card.lead h3{font-size:24px}
 .sum{color:var(--mut);line-height:1.8;font-size:15.5px;margin:0}
-.card:not(.open) .sum{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.card:not(.open) .extra{display:none}
 .orig{color:var(--dim);font-size:14.5px;margin-top:12px}
 .info{margin-top:14px;background:var(--card2);border-radius:16px;padding:13px 16px;display:grid;gap:8px;font-size:15px;font-weight:600}
 body.light .info{background:#fdf2f8}
@@ -130,7 +130,6 @@ body.light .golink{background:#e0f2fe;color:#0369a1}
 body.dense .card .cover img{display:none}
 body.dense .card .tags{position:static;padding:14px 20px 0}
 body.dense .card .lead-badge{position:static;display:inline-block;margin:14px 0 0 20px}
-body.dense .card:not(.open) .sum{-webkit-line-clamp:2}
 body.dense .card{margin-bottom:12px}
 .empty{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:28px 20px;text-align:center;color:var(--mut)}
 
@@ -156,7 +155,8 @@ body.dense .card{margin-bottom:12px}
 .issue .no b{font-size:21px}
 .issue .mid{flex:1;min-width:0}
 .issue .d{font-size:17px;font-weight:800}
-.issue .h{color:var(--mut);font-size:14.5px;margin-top:3px;line-height:1.45;white-space:normal;overflow:visible}
+.issue .drow{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.issue .h{color:var(--mut);font-size:14px;margin-top:3px;line-height:1.45;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .issue .r{color:var(--dim);font-size:13.5px;flex:none}
 h3.ym{margin:20px 2px 10px;color:var(--pink);font-size:16px}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;text-align:center;margin-top:14px}
@@ -185,15 +185,13 @@ footer{text-align:center;color:var(--dim);font-size:13px;margin-top:34px;line-he
 }
 </style></head><body>
 <div id="prog"></div>
-<div class="brand"><img src="pinkie.jpg" alt="Pinkie Pie">
-<div><h1>MLP 每日新闻</h1><p>每日一期，陪你慢慢读小马世界的故事。</p></div></div>
+<div class="topsearch"><input id="topq" type="search" placeholder="🔍 检索往期：联动、漫画、同人…"><button id="topSearchBtn">搜索</button></div>
 <nav class="tabs">
 <button class="tab" data-v="daily" data-act="go" data-arg="daily"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5v13z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>日报</button>
 <button class="tab" data-v="cats" data-act="go" data-arg="cats"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>分类查阅</button>
 <button class="tab" data-v="arch" data-act="go" data-arg="arch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V10m14 11V10M3 10l9-6 9 6H3z"/><path d="M9 21v-6m6 6v-6"/></svg>档案馆</button>
 </nav>
 <main id="app">加载中…</main>
-<footer>愿友谊常伴左右，明日再会。</footer>
 <div id="fabs">
 <button class="fab" id="fabTheme" title="暗色 / 浅色">☀️</button>
 <button class="fab" id="topBtn" title="回顶部" style="display:none">↑</button>
@@ -263,13 +261,17 @@ function cardHTML(x,opts){
  h+='<div class="src">'+esc(x.source||'')+(date?' <span class="dt">· '+esc(date)+'</span>':'')+'</div>';
  h+='<h3><a href="'+esc(x.url)+'" target="_blank" rel="noopener">'+esc(x.title)+'</a></h3>';
  h+='<p class="sum">'+esc(x.summary)+'</p>';
- if(place||time){
-   h+='<div class="info">';
-   if(place)h+='<div><span class="ic">📍</span>'+esc(place)+'</div>';
-   if(time)h+='<div><span class="ic">📅</span>'+esc(time)+'</div>';
+ if(place||time||orig){
+   h+='<div class="extra">';
+   if(place||time){
+     h+='<div class="info">';
+     if(place)h+='<div><span class="ic">📍</span>'+esc(place)+'</div>';
+     if(time)h+='<div><span class="ic">📅</span>'+esc(time)+'</div>';
+     h+='</div>';
+   }
+   if(orig)h+='<div class="orig">'+esc(orig)+'</div>';
    h+='</div>';
  }
- if(orig)h+='<div class="orig">'+esc(orig)+'</div>';
  h+='<div class="foot">';
  if(lead){
    h+='<button class="starbtn favpill'+(starred?' on':'')+'" data-act="star" data-url="'+esc(x.url)+'">'+(starred?'★':'☆')+' 收藏</button>';
@@ -284,8 +286,7 @@ function cardHTML(x,opts){
 function issueRow(x,n){
  return '<section class="issue'+(n===curIssue?' cur':'')+'" data-act="issue" data-arg="'+n+'">'
   +'<div class="no"><small>第</small><b>'+x.no+'</b><small>期</small></div>'
-  +'<div class="mid"><div class="d">'+md(x.date)+'</div><div class="h">'+esc(x.headline)+'</div></div>'
-  +'<div class="r">'+wk(x.date)+' · '+x.items.length+' 条</div></section>';
+  +'<div class="mid"><div class="drow"><span class="d">'+md(x.date)+'</span><span class="r">'+wk(x.date)+' · '+x.items.length+' 条</span></div><div class="h">'+esc(x.headline)+'</div></div></section>';
 }
 function maneHTML(){
  const m=[['pinkie','Pinkie Pie'],['twilight','Twilight Sparkle'],['rainbow','Rainbow Dash'],['rarity','Rarity'],['applejack','Applejack'],['fluttershy','Fluttershy']];
@@ -458,5 +459,11 @@ addEventListener('scroll',()=>{
  document.getElementById('prog').style.width=(h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight)*100)+'%';
  document.getElementById('topBtn').style.display=h.scrollTop>600?'flex':'none';
 });
+function topSearch(){
+ query=document.getElementById('topq').value.trim();
+ view='cats';curTag='全部';tagFilter='全部';render();scrollTo({top:0,behavior:'smooth'});
+}
+document.getElementById('topSearchBtn').addEventListener('click',topSearch);
+document.getElementById('topq').addEventListener('keydown',e=>{if(e.key==='Enter')topSearch()});
 loadData(false);
 </script></body></html>
