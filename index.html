@@ -1,143 +1,460 @@
-<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark light">
 <title>MLP 每日新闻 · 乔伊的口袋</title>
 <style>
 *{box-sizing:border-box}
-:root{--pink:#ff6eb4;--deep:#d63384;--ink:#3a2b3f;--mut:#8a6d84;--card:#fff;--line:#ffd6ea;--bg:#fdf2f8;--soft:#ffe3f1}
-body.dark{--ink:#f3e6f0;--mut:#b08aa8;--card:#2a1b2e;--line:#4a2c44;--bg:#1d1420;--soft:#4a2440}
-body{font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;max-width:1040px;margin:0 auto;padding:18px 14px 70px;color:var(--ink);background:var(--bg);background-image:radial-gradient(var(--line) 1.5px,transparent 1.5px);background-size:26px 26px;transition:background .3s,color .3s}
-header{background:linear-gradient(120deg,#ff8fc7,#ffb3d9 45%,#c4b5fd);border-radius:26px;padding:22px 24px;color:#fff;box-shadow:0 14px 34px rgba(214,51,132,.26)}
-.head{display:flex;gap:16px;align-items:center}
-header img{width:78px;height:78px;border-radius:50%;object-fit:cover;border:4px solid #fff;flex:none;background:#fff}
-h1{margin:0;font-size:29px;letter-spacing:2px}
-header p{margin:6px 0 0;line-height:1.65;font-weight:600;text-shadow:0 1px 6px rgba(150,20,90,.35)}
-.mastmeta{margin-left:auto;text-align:right;font-size:13px;line-height:1.85;background:rgba(255,255,255,.24);border-radius:14px;padding:10px 14px;flex:none}
-nav{position:sticky;top:0;z-index:20;background:var(--bg);padding:10px 0 8px;border-bottom:1px solid var(--line)}
-.tabs{display:flex;gap:8px}
-.tab{flex:1;border:1px solid var(--line);background:var(--card);color:var(--deep);border-radius:14px;padding:10px 6px;font-size:15px;font-weight:700;cursor:pointer}
-.tab.on{background:linear-gradient(120deg,var(--pink),#c4b5fd);color:#fff;border-color:transparent}
-.row{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin-top:9px}
-button.chip{border:1px solid var(--line);background:var(--card);color:var(--deep);border-radius:999px;padding:6px 13px;font-size:13.5px;cursor:pointer}
-button.chip.on{background:var(--deep);color:#fff;border-color:var(--deep)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px;margin:14px 0;box-shadow:0 5px 18px rgba(214,51,132,.07)}
-.lead{display:grid;grid-template-columns:1.15fr 1fr;gap:18px}
-.lead img{width:100%;height:100%;max-height:300px;object-fit:contain;background:var(--soft);border-radius:14px}
-h2{margin:4px 0 8px;font-size:23px;line-height:1.45}
-h3.ym{margin:18px 0 6px;color:var(--deep)}
-.date{color:var(--mut);font-size:13px}
-.tag{display:inline-block;background:var(--soft);color:var(--deep);border-radius:999px;padding:2px 10px;font-size:12px}
-.sum{color:var(--mut);line-height:1.75;margin:8px 0}
-body.dark .sum{color:#d8c3d4}
-a{color:var(--deep);text-decoration:none;font-weight:600}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.item{display:flex;gap:12px}
-.item img{width:104px;height:80px;object-fit:cover;border-radius:12px;flex:none;background:var(--soft)}
-.item b{font-size:15.5px;line-height:1.5;display:block;margin-top:5px}
-.item .sum{font-size:14.5px;line-height:1.65;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
-body.dense .item img{display:none}body.dense .item{padding:10px 14px}body.dense .card{margin:8px 0}.star{border:none;background:none;font-size:17px;cursor:pointer;color:var(--deep);padding:0 2px}.toc{margin:8px 0 0;padding-left:20px;line-height:1.8;display:grid;grid-template-columns:1fr 1fr;gap:2px 24px}
-.toc a{color:var(--ink);font-weight:500}
-.arch{display:flex;gap:14px;align-items:center;cursor:pointer}
-.arch:hover{border-color:var(--pink)}
-.arch .no{font-size:22px;font-weight:800;color:var(--deep);flex:none;width:74px;text-align:center;white-space:nowrap}
-.arch img{width:96px;height:64px;object-fit:cover;border-radius:10px;flex:none}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;text-align:center}
-.stats b{font-size:26px;color:var(--deep);display:block}
-#fabs{position:fixed;right:14px;bottom:20px;z-index:60;display:flex;flex-direction:column;gap:10px}
-.fab{width:46px;height:46px;border-radius:50%;font-size:19px;border:1px solid var(--line);background:var(--card);color:var(--deep);cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(214,51,132,.28)}
-footer{text-align:center;color:var(--mut);font-size:13px;margin-top:28px}
-#prog{position:fixed;top:0;left:0;height:3px;background:var(--deep);width:0;z-index:99}
-@media(max-width:640px){
- body{padding:12px 10px 70px}.lead,.grid{grid-template-columns:1fr}
- .head{gap:12px}header{padding:16px}header img{width:56px;height:56px;border-width:3px}
- h1{font-size:23px}header p{font-size:13px}.mastmeta{display:none}
- h2{font-size:20px}.card{padding:14px 15px}.item img{width:84px;height:68px}
- .row{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
- .row::-webkit-scrollbar{display:none}.row button{flex:none;min-height:36px}
- .toc{grid-template-columns:1fr}.arch img{display:none}.lead img{max-height:220px}
+:root{
+ --bg:#19102e;--bg2:#211540;--card:#2a1d4d;--card2:#33235c;--line:#453173;
+ --ink:#f4edfb;--mut:#c3b2dd;--dim:#9a86bd;
+ --pink:#ff5fa2;--pink2:#f06ba8;--deep:#e84393;--blue:#6ec3e8;--teal:#2e7d9b;
+ --chip:#3a2870;--shadow:0 10px 30px rgba(0,0,0,.35);
+ --dot1:rgba(255,111,180,.16);--dot2:rgba(150,120,255,.16);
 }
+body.light{
+ --bg:#fdf2f8;--bg2:#fbe7f3;--card:#fff;--card2:#fff5fa;--line:#ffd6ea;
+ --ink:#3a2b3f;--mut:#7c5f78;--dim:#a4839c;
+ --chip:#ffe3f1;--shadow:0 8px 24px rgba(214,51,132,.12);
+ --dot1:rgba(255,111,180,.20);--dot2:rgba(167,139,250,.20);
+}
+html{scroll-behavior:smooth}
+body{font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;max-width:760px;margin:0 auto;padding:16px 14px 80px;color:var(--ink);background:var(--bg);
+ background-image:radial-gradient(var(--dot1) 2px,transparent 2.2px),radial-gradient(var(--dot2) 2px,transparent 2.2px);
+ background-size:34px 34px;background-position:0 0,17px 17px;background-attachment:fixed;transition:background .3s,color .3s}
+button{font-family:inherit;cursor:pointer}
+a{color:inherit;text-decoration:none}
+#prog{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--pink),#a78bfa);width:0;z-index:99}
 
-/* polish */
-.card{border-radius:20px}
-.lead h2{font-size:25px}
-.item b{font-size:16px}
-.tag{font-weight:700;letter-spacing:.5px}
-.tab{border-radius:16px;box-shadow:0 3px 10px rgba(214,51,132,.08)}
-.fab{backdrop-filter:blur(6px)}
-header{position:relative;overflow:hidden}
-header:after{content:"🎈";position:absolute;right:18px;bottom:8px;font-size:26px;opacity:.85}
-.stats div{background:var(--soft);border-radius:14px;padding:12px 4px}
-.arch{transition:.15s}.arch:hover{transform:translateY(-1px)}
-button.chip{transition:.15s}button.chip:hover{transform:translateY(-1px)}
-.item img,.lead img{box-shadow:0 4px 14px rgba(0,0,0,.08)}
+/* brand */
+.brand{display:flex;align-items:center;gap:12px;padding:4px 2px 14px}
+.brand img{width:46px;height:46px;border-radius:50%;object-fit:cover;border:3px solid var(--pink);flex:none}
+.brand h1{margin:0;font-size:20px;letter-spacing:1px}
+.brand p{margin:2px 0 0;font-size:12.5px;color:var(--mut)}
 
-.item{align-items:flex-start}
-.item>div{flex:1;min-width:0}
-.item img{width:120px;height:90px}
-@media(max-width:640px){.item img{width:96px;height:74px}}
+/* tabs */
+.tabs{display:flex;background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:5px;gap:4px;box-shadow:var(--shadow)}
+body.light .tabs{background:#fff}
+.tab{flex:1;border:none;background:transparent;color:var(--mut);border-radius:999px;padding:11px 4px;font-size:15.5px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:7px;transition:.18s}
+.tab svg{width:19px;height:19px;flex:none}
+.tab.on{background:linear-gradient(120deg,#ff7eb3,var(--pink2));color:#fff;box-shadow:0 6px 16px rgba(255,95,162,.4)}
 
-/* space-align */
-body{background-image:radial-gradient(#ffd6ea 1.5px,transparent 1.5px),radial-gradient(#e9d5ff 1.5px,transparent 1.5px);background-position:0 0,13px 13px}
-body.dark{background-image:radial-gradient(#3a2440 1.5px,transparent 1.5px),radial-gradient(#2c1e33 1.5px,transparent 1.5px)}
-.bubble{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 16px;margin:14px 0;position:relative}
-.bubble:before{content:"🎈 碧琪播报";display:block;font-weight:800;color:var(--deep);margin-bottom:4px}
+/* head card */
+.headcard{position:relative;overflow:hidden;margin-top:16px;border-radius:26px;padding:22px;color:#fff;
+ background:linear-gradient(135deg,#e84393 0%,#c026d3 55%,#7c3aed 100%);box-shadow:0 16px 38px rgba(192,38,211,.35)}
+.headcard:before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.20) 2.5px,transparent 2.7px),radial-gradient(rgba(255,255,255,.12) 2px,transparent 2.2px);background-size:36px 36px;background-position:0 0,18px 18px;pointer-events:none}
+.headcard>*{position:relative}
+.hc-top{display:flex;align-items:center;gap:14px}
+.hc-top img{width:72px;height:72px;border-radius:50%;object-fit:cover;border:4px solid #fff;flex:none;background:#fff}
+.hc-meta{font-size:15px;font-weight:700;letter-spacing:.5px;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.today{background:#fff;color:var(--deep);border-radius:999px;padding:2px 12px;font-size:13px;font-weight:800}
+.hc-date{font-size:40px;font-weight:800;line-height:1.15;margin-top:2px}
+.hc-date small{font-size:19px;font-weight:700;opacity:.92;margin-left:6px}
+.hc-head{font-size:25px;font-weight:800;line-height:1.4;margin:16px 0 10px}
+.hc-intro{font-size:16px;line-height:1.75;margin:0}
+.hc-intro b{margin-right:4px}
+.hc-stats{margin-top:14px;font-size:14.5px;font-weight:600;opacity:.95}
+
+/* actions */
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.btn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:12px 20px;font-size:15.5px;font-weight:700;display:inline-flex;align-items:center;gap:8px;transition:.15s}
+.btn:hover{transform:translateY(-1px)}
+.btn.primary{background:linear-gradient(120deg,#ff7eb3,var(--pink2));color:#fff;border-color:transparent;box-shadow:0 8px 20px rgba(255,95,162,.35)}
+.btn.pill{color:var(--pink);padding:11px 18px}
+.updated{color:var(--dim);font-size:13.5px;margin:14px 4px 0}
+
+/* toc */
+.toccard{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px 20px 10px;margin-top:14px;box-shadow:var(--shadow)}
+.toc-head{display:flex;align-items:baseline;gap:10px;cursor:pointer;user-select:none}
+.toc-head h2{margin:0;font-size:20px}
+.toc-head span{color:var(--dim);font-size:13px}
+.toc-head .chev{margin-left:auto;color:var(--mut);transition:.2s;font-size:15px}
+.toccard.closed .chev{transform:rotate(180deg)}
+.toccard.closed .toc{display:none}
+.toc{margin:10px 0 6px;padding:0;list-style:none}
+.toc li{display:flex;align-items:center;gap:12px;padding:11px 2px;border-top:1px solid var(--line);cursor:pointer;font-size:15.5px;line-height:1.5}
+.toc li:first-child{border-top:none}
+.toc .num{font-weight:800;font-size:16px;flex:none;width:18px;text-align:center}
+.toc .ck{margin-left:auto;color:var(--dim);flex:none;visibility:hidden}
+.toc li.read{color:var(--mut)}
+.toc li.read .ck{visibility:visible}
+
+/* toolbar */
+.toolbar{position:sticky;top:0;z-index:30;display:flex;gap:9px;padding:12px 0 10px;margin-top:6px;
+ background:linear-gradient(var(--bg) 82%,transparent)}
+.tool{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:11px 16px;font-size:15px;font-weight:700;display:inline-flex;align-items:center;gap:7px;white-space:nowrap;transition:.15s}
+.tool.on{color:var(--pink);border-color:var(--pink)}
+.seg{margin-left:auto;display:flex;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px;gap:2px}
+.seg button{border:none;background:transparent;color:var(--mut);border-radius:999px;padding:7px 15px;font-size:14.5px;font-weight:700;display:inline-flex;gap:6px;align-items:center}
+.seg button.on{background:#fff;color:#241540;box-shadow:0 3px 10px rgba(0,0,0,.25)}
+body.light .seg button.on{background:var(--pink);color:#fff}
+.tagpanel{display:none;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px;margin-bottom:12px;box-shadow:var(--shadow)}
+.tagpanel.open{display:block}
+.chiprow{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:var(--chip);color:var(--mut);border-radius:999px;padding:7px 14px;font-size:13.5px;font-weight:600}
+.chip.on{background:var(--pink);color:#fff;border-color:transparent}
+.filter-note{color:var(--mut);font-size:13.5px;margin:2px 4px 12px}
+.filter-note button{border:none;background:none;color:var(--pink);font-weight:700;font-size:13.5px;padding:0}
+
+/* news cards */
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;overflow:hidden;margin-bottom:18px;box-shadow:var(--shadow);scroll-margin-top:76px}
+.card .cover{position:relative}
+.card .cover img{width:100%;aspect-ratio:16/9.5;object-fit:cover;display:block;background:var(--card2)}
+.tags{position:absolute;top:14px;left:14px;right:14px;display:flex;flex-wrap:wrap;gap:7px}
+.tags.inline{position:static;padding:16px 20px 0}
+.card .body .tags.inline{padding:0 0 12px}
+.tag{border-radius:999px;padding:4px 13px;font-size:13px;font-weight:700;color:#fff;background:rgba(36,21,64,.82);backdrop-filter:blur(3px)}
+.tag.main{background:var(--teal)}
+.tag.main.pink{background:#a63d63}
+.tag.main.purple{background:#6d4fa1}
+.tag.status{background:var(--deep)}
+.tag.status.done{background:rgba(90,80,110,.9)}
+.lead-badge{position:absolute;top:16px;left:16px;background:var(--pink);color:#fff;border-radius:999px;padding:5px 16px;font-size:14px;font-weight:800;box-shadow:0 6px 16px rgba(255,95,162,.45)}
+.card .body{padding:16px 20px 18px}
+.src{color:var(--blue);font-size:14.5px;font-weight:600}
+.src .dt{color:var(--dim);font-weight:500}
+.card h3{margin:8px 0;font-size:20px;line-height:1.45}
+.card.lead h3{font-size:24px}
+.sum{color:var(--mut);line-height:1.8;font-size:15.5px;margin:0}
+.card:not(.open) .sum{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.orig{color:var(--dim);font-size:14.5px;margin-top:12px}
+.info{margin-top:14px;background:var(--card2);border-radius:16px;padding:13px 16px;display:grid;gap:8px;font-size:15px;font-weight:600}
+body.light .info{background:#fdf2f8}
+.info .ic{margin-right:8px}
+.card .foot{display:flex;align-items:center;gap:12px;margin-top:16px}
+.expand{border:none;background:none;color:var(--pink);font-size:15.5px;font-weight:700;padding:6px 2px}
+.starbtn{margin-left:auto;width:46px;height:46px;border-radius:50%;border:1.5px solid var(--line);background:transparent;color:var(--mut);font-size:20px;display:flex;align-items:center;justify-content:center;transition:.15s;flex:none}
+.starbtn.on{color:#ffb020;border-color:#ffb020}
+.golink{background:#17455c;color:#bfe6f7;border-radius:999px;padding:12px 22px;font-size:15.5px;font-weight:700;display:inline-flex;align-items:center;gap:7px;flex:none}
+body.light .golink{background:#e0f2fe;color:#0369a1}
+.card.lead .foot .favpill{margin-left:0;width:auto;height:auto;border-radius:999px;padding:11px 20px;font-size:15px;font-weight:700;gap:7px;color:var(--ink)}
+.card.lead .foot .favpill.on{color:#ffb020}
+.card.lead .golink{background:var(--chip);color:var(--ink)}
+body.dense .card .cover img{display:none}
+body.dense .card .tags{position:static;padding:14px 20px 0}
+body.dense .card .lead-badge{position:static;display:inline-block;margin:14px 0 0 20px}
+body.dense .card:not(.open) .sum{-webkit-line-clamp:2}
+body.dense .card{margin-bottom:12px}
+.empty{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:28px 20px;text-align:center;color:var(--mut)}
+
+/* bottom nav + archive list */
+.prevnext{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:6px}
+.pn{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px 18px;cursor:pointer;box-shadow:var(--shadow);min-height:86px}
+.pn .lab{color:var(--dim);font-size:13.5px;font-weight:600}
+.pn .val{font-size:17px;font-weight:800;margin-top:5px;line-height:1.45}
+.pn.right{text-align:right}
+.pn .arr{color:var(--pink);font-weight:800}
+.mane{display:flex;justify-content:center;margin:30px 0 12px}
+.mane span{width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;border:3px solid var(--bg);margin-left:-10px;box-shadow:var(--shadow)}
+.mane span:first-child{margin-left:0}
+.blessing{text-align:center;color:var(--mut);font-size:15.5px;letter-spacing:1px;margin:0 0 30px}
+.arch-head{display:flex;align-items:center;gap:10px;margin:8px 2px 14px}
+.arch-head h2{margin:0;font-size:19px}
+.arch-head .btn{margin-left:auto;padding:9px 18px;font-size:14.5px}
+.issue{display:flex;gap:16px;align-items:center;background:var(--card);border:1.5px solid var(--line);border-radius:22px;padding:16px 18px;margin-bottom:12px;cursor:pointer;box-shadow:var(--shadow);transition:.15s}
+.issue:hover{transform:translateY(-1px)}
+.issue.cur{border-color:var(--pink)}
+.issue .no{flex:none;width:56px;border-radius:14px;background:linear-gradient(150deg,#ff7eb3,#a78bfa);color:#fff;text-align:center;padding:7px 0;line-height:1.25}
+.issue .no small{display:block;font-size:11.5px;font-weight:700}
+.issue .no b{font-size:21px}
+.issue .mid{flex:1;min-width:0}
+.issue .d{font-size:18px;font-weight:800}
+.issue .h{color:var(--mut);font-size:14.5px;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.issue .r{color:var(--dim);font-size:13.5px;flex:none}
+h3.ym{margin:20px 2px 10px;color:var(--pink);font-size:16px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;text-align:center;margin-top:14px}
+.stats div{background:var(--card2);border-radius:16px;padding:14px 4px;color:var(--mut);font-size:13.5px}
+body.light .stats div{background:#fdf2f8}
+.stats b{font-size:26px;color:var(--pink);display:block}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:20px;margin-top:16px;box-shadow:var(--shadow)}
+.panel h2{margin:0 0 6px;font-size:21px}
+.search{width:100%;border:1px solid var(--line);border-radius:999px;padding:12px 18px;background:var(--bg2);color:var(--ink);font-size:15px;margin:12px 0 14px;outline:none}
+body.light .search{background:#fff}
+footer{text-align:center;color:var(--dim);font-size:13px;margin-top:34px;line-height:1.9}
+#fabs{position:fixed;right:14px;bottom:20px;z-index:60;display:flex;flex-direction:column;gap:10px}
+.fab{width:46px;height:46px;border-radius:50%;font-size:19px;border:1px solid var(--line);background:var(--card);color:var(--pink);cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow)}
+#toast{position:fixed;left:50%;bottom:34px;transform:translateX(-50%) translateY(20px);background:#241540;color:#fff;border:1px solid var(--line);border-radius:999px;padding:11px 22px;font-size:14.5px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;z-index:100;white-space:nowrap}
+#toast.show{opacity:1;transform:translateX(-50%)}
+@media(max-width:560px){
+ body{padding:12px 10px 76px}
+ .hc-date{font-size:33px}.hc-head{font-size:22px}.hc-top img{width:60px;height:60px}
+ .tab{font-size:14.5px;padding:10px 2px}
+ .tool{padding:10px 13px;font-size:14px}
+ .seg button{padding:7px 11px;font-size:13.5px}
+ .card h3{font-size:18.5px}.card.lead h3{font-size:21px}
+ .card .body{padding:14px 16px 16px}
+ .golink{padding:11px 16px}
+ .pn .val{font-size:15.5px}
+}
 </style></head><body>
 <div id="prog"></div>
-<header><div class="head"><img src="pinkie.jpg" alt="Pinkie Pie">
-<div><h1>MLP 每日新闻</h1><p>每日一期，陪你慢慢读小马世界的故事。</p></div>
-<div class="mastmeta" id="mastmeta">最新一期<br>加载中</div></div></header>
-<nav>
-<div class="tabs">
-<button class="tab" data-v="daily" onclick="go('daily')">📰 今日日报</button>
-<button class="tab" data-v="cats" onclick="go('cats')">🏷 分类查阅</button>
-<button class="tab" data-v="arch" onclick="go('arch')">🗂 档案馆</button>
-</div>
-<div class="row" id="sub"></div>
+<div class="brand"><img src="pinkie.jpg" alt="Pinkie Pie">
+<div><h1>MLP 每日新闻</h1><p>每日一期，陪你慢慢读小马世界的故事。</p></div></div>
+<nav class="tabs">
+<button class="tab" data-v="daily" data-act="go" data-arg="daily"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5v13z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>日报</button>
+<button class="tab" data-v="cats" data-act="go" data-arg="cats"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>分类查阅</button>
+<button class="tab" data-v="arch" data-act="go" data-arg="arch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V10m14 11V10M3 10l9-6 9 6H3z"/><path d="M9 21v-6m6 6v-6"/></svg>档案馆</button>
 </nav>
 <main id="app">加载中…</main>
-<footer>乔伊的口袋 · 友谊就是魔法 · 愿友谊常伴左右，明日再会。</footer>
+<footer>乔伊的口袋 · 友谊就是魔法<br>愿友谊常伴左右，明日再会。</footer>
 <div id="fabs">
-<button class="fab" id="fabTheme" onclick="toggleTheme()" title="暗色 / 浅色">🌙</button>
-<button class="fab" id="fabDense" onclick="dense=!dense;document.body.classList.toggle('dense',dense);this.textContent=dense?'🖼':'☰';render()" title="快读 / 图文">☰</button>
-<button class="fab" id="top" onclick="scrollTo({top:0,behavior:'smooth'})" title="回顶部" style="display:none">↑</button>
+<button class="fab" id="fabTheme" title="暗色 / 浅色">☀️</button>
+<button class="fab" id="topBtn" title="回顶部" style="display:none">↑</button>
 </div>
+<div id="toast"></div>
 <script>
-let query='';let stars=new Set(JSON.parse(localStorage.getItem('mlp-stars')||'[]'));function toggleStar(u,el){stars.has(u)?stars.delete(u):stars.add(u);localStorage.setItem('mlp-stars',JSON.stringify([...stars]));el.textContent=stars.has(u)?'⭐':'☆'} let DATA,view='daily',curIssue=0,curTag='全部',dense=false;
+let DATA=null,view='daily',curIssue=0,curTag='全部',query='',dense=false;
+let tagFilter='全部',favOnly=false,tagPanelOpen=false,tocOpen=true;
+let stars=new Set(JSON.parse(localStorage.getItem('mlp-stars')||'[]'));
+let readSet=new Set(JSON.parse(localStorage.getItem('mlp-read')||'[]'));
 const PRESET=['全部','官方动画','官方漫画·国内','官方漫画·国外','官方玩具','联动活动·国内','联动活动·国外','线下马展·国内','线下马展·国外','社区资讯·国内','社区资讯·国外','同人漫画·国内','同人漫画·国外','同人绘画·国内','同人绘画·国外','同人文','同人游戏'];
-function toggleTheme(){document.body.classList.toggle('dark');const d=document.body.classList.contains('dark');document.getElementById('fabTheme').textContent=d?'☀️':'🌙';try{localStorage.setItem('mlp-theme',d?'dark':'light')}catch(e){}}
-try{if(localStorage.getItem('mlp-theme')==='dark'){document.body.classList.add('dark');addEventListener('DOMContentLoaded',()=>document.getElementById('fabTheme').textContent='☀️')}}catch(e){}
-addEventListener('scroll',()=>{const h=document.documentElement;document.getElementById('prog').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';document.getElementById('top').style.display=h.scrollTop>600?'flex':'none'});
-function go(v){view=v;render();scrollTo({top:0})}
-const esc=s=>(s||'').replace(/</g,'&lt;');
-function itemCard(x,n){return `<article class="card item" id="item${n}">${x.image?`<img src="${x.image}" loading="lazy" alt="">`:''}<div><span class="tag">${esc(x.category)}</span> <button class="star" onclick="toggleStar('${x.url}',this)">${stars.has(x.url)?'⭐':'☆'}</button><b><a href="${x.url}" target="_blank" rel="noopener" style="color:inherit">${esc(x.title)}</a></b><p class="sum">${esc(x.summary)}</p><a href="${x.url}" target="_blank" rel="noopener">跳转查询 ↗</a></div></article>`}
-function leadCard(x){return `<section class="card lead">${x.image?`<img src="${x.image}" alt="">`:''}<div><span class="tag">${esc(x.category)}</span><h2><a href="${x.url}" target="_blank" rel="noopener" style="color:inherit">${esc(x.title)}</a></h2><p class="sum">${esc(x.summary)}</p><a href="${x.url}" target="_blank" rel="noopener">跳转查询 ↗</a></div></section>`}
-function render(){
- document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.dataset.v===view));
- const all=DATA.issues.flatMap(x=>x.items.map(it=>({...it,issue:x.no,date:x.date})));
- const sub=document.getElementById('sub'),app=document.getElementById('app');
- if(view==='daily'){
-  sub.innerHTML=DATA.issues.map((x,n)=>`<button class="chip ${n===curIssue?'on':''}" onclick="curIssue=${n};render()">第 ${x.no} 期 · ${x.date.slice(5)}</button>`).join('');
-  const i=DATA.issues[curIssue],items=i.items;
-  app.innerHTML=`<section class="bubble"><div class="date">第 ${i.no} 期 · ${i.date}${curIssue===0?' · 最新一期':''}</div><h2>${esc(i.headline)}</h2><p class="sum">${esc(i.intro)}</p></section>`
-   +(items[0]?leadCard(items[0]):'')
-   +`<section class="card"><b>🎈 今日要点</b><ol class="toc">${items.map((x,n)=>`<li><a href="#item${n}">${esc(x.title)}</a></li>`).join('')}</ol></section>`
-   +`<div class="${dense?'':'grid'}">${items.slice(1).map((x,n)=>itemCard(x,n+1)).join('')}</div>`;
- }else if(view==='cats'){
-  const tags=PRESET.filter(t=>t==='全部'||all.some(x=>x.category===t));
-  sub.innerHTML=`<input id="q" placeholder="🔍 搜往期消息" value="${query}" oninput="query=this.value;render()" style="border:1px solid var(--line);border-radius:999px;padding:7px 14px;background:var(--card);color:var(--ink);font-size:14px">`+tags.map(t=>`<button class="chip ${t===curTag?'on':''}" onclick="curTag='${t}';render()">${t}</button>`).join('');
-  let items=curTag==='全部'?all:all.filter(x=>x.category===curTag); if(query)items=items.filter(x=>(x.title+x.summary).includes(query));
-  app.innerHTML=`<section class="card"><h2>🏷 ${curTag}</h2><div class="date">共 ${items.length} 条 · 跨期查阅</div></section>`
-   +(items.length?leadCard(items[0])+`<div class="${dense?'':'grid'}">${items.slice(1).map((x,n)=>itemCard(x,n+1)).join('')}</div>`:'<section class="card">暂无此类消息。</section>');
- }else{
-  sub.innerHTML='';
-  const total=all.length,cats=new Set(all.map(x=>x.category)).size;
-  let last='',list='';
-  DATA.issues.forEach((x,n)=>{const ym=x.date.slice(0,7);
-   if(ym!==last){list+=`<h3 class="ym">📅 ${ym.replace('-',' 年 ')} 月</h3>`;last=ym}
-   const cover=(x.items.find(it=>it.image)||{}).image;
-   list+=`<section class="card arch" onclick="curIssue=${n};go('daily')"><div class="no">第${x.no}期</div>${cover?`<img src="${cover}" alt="">`:''}<div><b>${esc(x.headline)}</b><p class="sum" style="margin:4px 0">${esc(x.intro)}</p><div class="date">${x.date} · ${x.items.length} 条</div></div></section>`});
-  app.innerHTML=`<section class="card"><h2>🗂 档案馆</h2><p class="sum">历期日报在此归档，按年月整理。点任意一期即可翻阅。</p><div class="stats"><div><b>${DATA.issues.length}</b>期日报</div><div><b>${total}</b>条消息</div><div><b>${cats}</b>个分类</div></div></section>`+list;
- }
+const WEEK=['周日','周一','周二','周三','周四','周五','周六'];
+const NUMCOLORS=['#c4b5fd','#6ec3e8','#7dd3c8','#f9a8d4','#fbbf24','#a7f3d0'];
+const esc=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+const dObj=d=>new Date(d+'T00:00:00');
+const md=d=>{const o=dObj(d);return (o.getMonth()+1)+'月'+o.getDate()+'日'};
+const wk=d=>WEEK[dObj(d).getDay()];
+const todayStr=()=>{const t=new Date();return t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0')};
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),2200)}
+function saveSet(k,s){try{localStorage.setItem(k,JSON.stringify([...s]))}catch(e){}}
+function markRead(url){if(!readSet.has(url)){readSet.add(url);saveSet('mlp-read',readSet);refreshReadUI()}}
+function refreshReadUI(){
+ const i=DATA&&DATA.issues[curIssue];if(!i)return;
+ const n=i.items.filter(x=>readSet.has(x.url)).length;
+ document.querySelectorAll('.readcount').forEach(el=>el.textContent='已读 '+n+'/'+i.items.length);
+ document.querySelectorAll('.toc li').forEach(li=>li.classList.toggle('read',readSet.has(li.dataset.url)));
 }
-fetch('data.json?t='+Date.now()).then(r=>r.json()).then(d=>{DATA=d;const l=d.issues[0];
- if(l)document.getElementById('mastmeta').innerHTML=`最新一期 · 第 ${l.no} 期<br>${l.date}<br>共 ${l.items.length} 条`;
- render()});
+function itemTags(x){
+ const parts=String(x.category||'').split('·').filter(Boolean);
+ const tags=[];
+ if(parts[0])tags.push({t:parts[0],c:'main '+(parts[0].includes('同人')?'pink':parts[0].includes('官方')?'purple':'')});
+ const subs=x.tags||(x.subtag?[x.subtag]:[]);
+ subs.forEach(s=>{if(s&&s!==parts[0])tags.push({t:s,c:''})});
+ if(parts[1])tags.push({t:parts[1],c:''});
+ let status=x.status||'';
+ if(!status&&(x.date||x.time)){
+   const when=String(x.date||x.time).slice(0,10);
+   if(/^\d{4}-\d{2}-\d{2}$/.test(when))status=when>=todayStr()?'即将举办':'已举办';
+ }
+ if(status)tags.push({t:status,c:'status'+(status==='已举办'?' done':'')});
+ return tags;
+}
+function tagsHTML(x,inline){
+ const tags=itemTags(x);if(!tags.length)return'';
+ return '<div class="tags'+(inline?' inline':'')+'">'+tags.map(g=>'<span class="tag '+g.c+'">'+esc(g.t)+'</span>').join('')+'</div>';
+}
+function cardHTML(x,opts){
+ opts=opts||{};
+ const lead=!!opts.lead,open=lead||!!opts.open;
+ const date=x.date||opts.issueDate||'';
+ const orig=x.origTitle||x.enTitle||x.originalTitle||'';
+ const place=x.place||x.location||'',time=x.time||x.when||'';
+ const starred=stars.has(x.url);
+ let h='<article class="card'+(lead?' lead':'')+(open?' open':'')+'" id="'+(opts.id||'')+'" data-url="'+esc(x.url)+'">';
+ if(x.image){
+   h+='<div class="cover"><img src="'+esc(x.image)+'" loading="lazy" alt="">';
+   h+=lead?'<span class="lead-badge">头条</span>':tagsHTML(x,false);
+   h+='</div>';
+ }else if(lead){
+   h+='<span class="lead-badge">头条</span>';
+ }
+ h+='<div class="body">';
+ if(lead)h+=tagsHTML(x,true).replace('tags inline','tags inline').replace('padding:16px 20px 0','padding:0 0 12px');
+ else if(!x.image)h+=tagsHTML(x,true).replace('padding:16px 20px 0','padding:0 0 12px');
+ h+='<div class="src">'+esc(x.source||'')+(date?' <span class="dt">· '+esc(date)+'</span>':'')+'</div>';
+ h+='<h3><a href="'+esc(x.url)+'" target="_blank" rel="noopener">'+esc(x.title)+'</a></h3>';
+ h+='<p class="sum">'+esc(x.summary)+'</p>';
+ if(place||time){
+   h+='<div class="info">';
+   if(place)h+='<div><span class="ic">📍</span>'+esc(place)+'</div>';
+   if(time)h+='<div><span class="ic">📅</span>'+esc(time)+'</div>';
+   h+='</div>';
+ }
+ if(orig)h+='<div class="orig">'+esc(orig)+'</div>';
+ h+='<div class="foot">';
+ if(lead){
+   h+='<button class="starbtn favpill'+(starred?' on':'')+'" data-act="star" data-url="'+esc(x.url)+'">'+(starred?'★':'☆')+' 收藏</button>';
+ }else{
+   h+='<button class="expand" data-act="expand">'+(open?'收起 ∧':'展开 ∨')+'</button>';
+   h+='<button class="starbtn'+(starred?' on':'')+'" data-act="star" data-url="'+esc(x.url)+'" title="收藏">'+(starred?'★':'☆')+'</button>';
+ }
+ h+='<a class="golink" href="'+esc(x.url)+'" target="_blank" rel="noopener" data-act="golink" data-url="'+esc(x.url)+'">跳转查询 ↗</a>';
+ h+='</div></div></article>';
+ return h;
+}
+function issueRow(x,n){
+ return '<section class="issue'+(n===curIssue?' cur':'')+'" data-act="issue" data-arg="'+n+'">'
+  +'<div class="no"><small>第</small><b>'+x.no+'</b><small>期</small></div>'
+  +'<div class="mid"><div class="d">'+md(x.date)+'</div><div class="h">'+esc(x.headline)+'</div></div>'
+  +'<div class="r">'+wk(x.date)+' · '+x.items.length+' 条</div></section>';
+}
+function maneHTML(){
+ const m=[['🎈','#f9a8d4'],['⭐','#c4b5fd'],['🌈','#7dd3fc'],['🍎','#fca5a5'],['🦋','#fde68a'],['💎','#e9d5ff']];
+ return '<div class="mane">'+m.map(p=>'<span style="background:'+p[1]+'">'+p[0]+'</span>').join('')+'</div>';
+}
+function toolbarHTML(cats){
+ let h='<div class="toolbar">'
+  +'<button class="tool'+(tagFilter!=='全部'?' on':'')+'" data-act="tagpanel">≣ 标签筛选 '+(tagPanelOpen?'⌃':'⌄')+'</button>'
+  +'<button class="tool'+(favOnly?' on':'')+'" data-act="fav">☆ 收藏</button>'
+  +'<div class="seg"><button class="'+(dense?'on':'')+'" data-act="dense" data-arg="1">≣ 快读</button>'
+  +'<button class="'+(dense?'':'on')+'" data-act="dense" data-arg="0">▦ 图文</button></div></div>';
+ if(tagPanelOpen){
+   h+='<div class="tagpanel open"><div class="chiprow">'
+     +cats.map(c=>'<button class="chip'+(tagFilter===c?' on':'')+'" data-act="tag" data-arg="'+esc(c)+'">'+esc(c)+'</button>').join('')
+     +'</div></div>';
+ }
+ return h;
+}
+function renderDaily(){
+ const i=DATA.issues[curIssue],items=i.items;
+ const readN=items.filter(x=>readSet.has(x.url)).length;
+ const chars=items.reduce((a,x)=>a+(x.title+x.summary).length,0)+(i.intro||'').length;
+ const mins=Math.max(1,Math.round(chars/420));
+ const ponyCount=DATA.issues.reduce((a,iss)=>a+iss.items.filter(x=>String(x.category).includes('线下马展')).length,0);
+ let h='<section class="headcard"><div class="hc-top"><img src="pinkie.jpg" alt="Pinkie Pie"><div>'
+  +'<div class="hc-meta">MLP 每日新闻 · 第 '+i.no+' 期'+(i.date===todayStr()?'<span class="today">今日</span>':'')+'</div>'
+  +'<div class="hc-date">'+md(i.date)+'<small>'+wk(i.date)+'</small></div></div></div>'
+  +'<div class="hc-head">'+esc(i.headline)+'</div>'
+  +'<p class="hc-intro"><b>本期导读 ·</b>'+esc(i.intro)+'</p>'
+  +'<div class="hc-stats">共 '+items.length+' 条 · 约 '+mins+' 分钟 · <span class="readcount">已读 '+readN+'/'+items.length+'</span></div></section>';
+ h+='<div class="actions"><button class="btn primary" data-act="refresh">↻ 重编今日一期</button>'
+  +'<button class="btn" data-act="copy">⧉ 复制本期</button>'
+  +(ponyCount?'<button class="btn pill" data-act="pony">📍 线下马展 '+ponyCount+'</button>':'')
+  +'</div>';
+ h+='<div class="updated">方才更新 · '+i.date.replace(/-/g,'年').replace(/年(\d+)年/,'年$1月')+'日</div>';
+ h+='<section class="toccard'+(tocOpen?'':' closed')+'"><div class="toc-head" data-act="toc"><h2>今日要点</h2>'
+  +'<span>点按直达 · <span class="readcount">已读 '+readN+'/'+items.length+'</span></span><span class="chev">∧</span></div>'
+  +'<ol class="toc">'+items.map((x,n)=>'<li data-act="jump" data-arg="'+n+'" data-url="'+esc(x.url)+'" class="'+(readSet.has(x.url)?'read':'')+'">'
+  +'<span class="num" style="color:'+NUMCOLORS[n%NUMCOLORS.length]+'">'+(n+1)+'</span><span>'+esc(x.title)+'</span><span class="ck">✓</span></li>').join('')
+  +'</ol></section>';
+ const cats=['全部',...new Set(items.map(x=>x.category))];
+ h+=toolbarHTML(cats);
+ let shown=items.map((x,n)=>({x,n}));
+ if(tagFilter!=='全部')shown=shown.filter(o=>o.x.category===tagFilter);
+ if(favOnly)shown=shown.filter(o=>stars.has(o.x.url));
+ const filtering=tagFilter!=='全部'||favOnly;
+ if(filtering)h+='<div class="filter-note">筛选中：'+esc(favOnly?'收藏':tagFilter)+' · 共 '+shown.length+' 条 <button data-act="clearfilter">清除</button></div>';
+ if(!shown.length)h+='<div class="empty">暂无此类消息。</div>';
+ else shown.forEach((o,idx)=>{h+=cardHTML(o.x,{lead:!filtering&&idx===0,id:'item'+o.n,issueDate:i.date})});
+ const prev=DATA.issues[curIssue+1],next=DATA.issues[curIssue-1];
+ h+='<div class="prevnext">'
+  +(prev?'<div class="pn" data-act="issue" data-arg="'+(curIssue+1)+'"><div class="lab"><span class="arr">‹</span> 上一期</div><div class="val">第 '+prev.no+' 期 · '+md(prev.date)+'</div></div>'
+        :'<div class="pn"><div class="lab">上一期</div><div class="val">已是第一期</div></div>')
+  +(next?'<div class="pn right" data-act="issue" data-arg="'+(curIssue-1)+'"><div class="lab">下一期 <span class="arr">›</span></div><div class="val">第 '+next.no+' 期 · '+md(next.date)+'</div></div>'
+        :'<div class="pn right" data-act="go" data-arg="arch"><div class="lab">🏛</div><div class="val">已是最新一期 ·<br>往档案馆</div></div>')
+  +'</div>';
+ h+=maneHTML()+'<p class="blessing">愿友谊常伴左右，明日再会。</p>';
+ h+='<div class="arch-head"><h2>🗄 馆藏目录 · 共 '+DATA.issues.length+' 期</h2>'
+  +'<button class="btn" data-act="go" data-arg="arch">🏛 档案馆</button></div>';
+ h+=DATA.issues.map((x,n)=>issueRow(x,n)).join('');
+ return h;
+}
+function renderCats(){
+ const all=DATA.issues.flatMap(iss=>iss.items.map(it=>({...it,issueDate:iss.date})));
+ const tags=PRESET.filter(t=>t==='全部'||all.some(x=>x.category===t)||(t==='线下马展'&&all.some(x=>String(x.category).includes('线下马展'))));
+ if(curTag==='线下马展'&&!tags.includes('线下马展'))tags.push('线下马展');
+ let items=curTag==='全部'?all:curTag==='线下马展'?all.filter(x=>String(x.category).includes('线下马展')):all.filter(x=>x.category===curTag);
+ if(query)items=items.filter(x=>(x.title+x.summary).includes(query));
+ if(favOnly)items=items.filter(x=>stars.has(x.url));
+ let h='<section class="panel"><h2>🏷 分类查阅</h2><p class="sum">跨期查阅同一类消息，线下马展可在此集中查看。</p>'
+  +'<input class="search" id="q" placeholder="🔍 搜往期消息" value="'+esc(query)+'">'
+  +'<div class="chiprow">'+tags.map(t=>'<button class="chip'+(curTag===t?' on':'')+'" data-act="cat" data-arg="'+esc(t)+'">'+esc(t)+'</button>').join('')+'</div></section>';
+ const cats=['全部',...new Set(items.map(x=>x.category))];
+ h+=toolbarHTML(cats);
+ let shown=items;
+ if(tagFilter!=='全部')shown=shown.filter(x=>x.category===tagFilter);
+ h+='<div class="filter-note">共 '+shown.length+' 条</div>';
+ if(!shown.length)h+='<div class="empty">暂无此类消息。</div>';
+ else shown.forEach((x,n)=>{h+=cardHTML(x,{id:'citem'+n,issueDate:x.issueDate})});
+ return h;
+}
+function renderArch(){
+ const all=DATA.issues.flatMap(iss=>iss.items);
+ const cats=new Set(all.map(x=>x.category)).size;
+ let h='<section class="panel"><h2>🏛 档案馆</h2><p class="sum">历期日报在此归档，按年月整理。点任意一期即可翻阅。</p>'
+  +'<div class="stats"><div><b>'+DATA.issues.length+'</b>期日报</div><div><b>'+all.length+'</b>条消息</div><div><b>'+cats+'</b>个分类</div></div></section>';
+ let last='';
+ DATA.issues.forEach((x,n)=>{
+   const ym=x.date.slice(0,7);
+   if(ym!==last){h+='<h3 class="ym">📅 '+ym.replace('-',' 年 ')+' 月</h3>';last=ym}
+   h+=issueRow(x,n);
+ });
+ h+=maneHTML()+'<p class="blessing">愿友谊常伴左右，明日再会。</p>';
+ return h;
+}
+function render(){
+ if(!DATA)return;
+ document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.dataset.v===view));
+ document.body.classList.toggle('dense',dense);
+ document.getElementById('app').innerHTML=view==='daily'?renderDaily():view==='cats'?renderCats():renderArch();
+ const q=document.getElementById('q');
+ if(q){q.addEventListener('input',()=>{query=q.value;const pos=q.selectionStart;render();const nq=document.getElementById('q');if(nq){nq.focus();nq.setSelectionRange(pos,pos)}})}
+}
+function copyIssue(){
+ const i=DATA.issues[curIssue];
+ const text='🎈 MLP 每日新闻 · 第'+i.no+'期（'+md(i.date)+'）\n'+i.headline+'\n\n'
+  +i.items.map((x,n)=>(n+1)+'. '+x.title+'\n'+x.url).join('\n')
+  +'\n\nhttps://mlp.joeypocket.cv/';
+ const done=()=>toast('本期已复制');
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(text).then(done).catch(()=>fallbackCopy(text,done));
+ else fallbackCopy(text,done);
+}
+function fallbackCopy(text,done){
+ const ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);
+ ta.select();try{document.execCommand('copy');done()}catch(e){toast('复制失败')}ta.remove();
+}
+function loadData(announce){
+ return fetch('data.json?t='+Date.now()).then(r=>r.json()).then(d=>{
+   DATA=d;if(curIssue>=d.issues.length)curIssue=0;render();
+   if(announce)toast('已是最新一期');
+ }).catch(()=>{if(announce)toast('刷新失败')});
+}
+document.addEventListener('click',e=>{
+ const el=e.target.closest('[data-act]');if(!el)return;
+ const act=el.dataset.act,arg=el.dataset.arg;
+ if(act==='go'){view=arg;tagFilter='全部';render();scrollTo({top:0,behavior:'smooth'})}
+ else if(act==='issue'){curIssue=+arg;view='daily';tagFilter='全部';favOnly=false;render();scrollTo({top:0,behavior:'smooth'})}
+ else if(act==='cat'){curTag=arg;tagFilter='全部';render()}
+ else if(act==='tag'){tagFilter=arg;render()}
+ else if(act==='tagpanel'){tagPanelOpen=!tagPanelOpen;render()}
+ else if(act==='fav'){favOnly=!favOnly;render()}
+ else if(act==='dense'){dense=arg==='1';render()}
+ else if(act==='clearfilter'){tagFilter='全部';favOnly=false;render()}
+ else if(act==='toc'){tocOpen=!tocOpen;render()}
+ else if(act==='pony'){view='cats';curTag='线下马展';tagFilter='全部';render();scrollTo({top:0,behavior:'smooth'})}
+ else if(act==='copy'){copyIssue()}
+ else if(act==='refresh'){loadData(true)}
+ else if(act==='star'){
+   const u=el.dataset.url;
+   stars.has(u)?stars.delete(u):stars.add(u);saveSet('mlp-stars',stars);
+   el.classList.toggle('on',stars.has(u));
+   el.innerHTML=el.classList.contains('favpill')?((stars.has(u)?'★':'☆')+' 收藏'):(stars.has(u)?'★':'☆');
+   if(favOnly)render();
+ }
+ else if(act==='expand'){
+   const card=el.closest('.card');card.classList.toggle('open');
+   el.textContent=card.classList.contains('open')?'收起 ∧':'展开 ∨';
+   if(card.classList.contains('open'))markRead(card.dataset.url);
+ }
+ else if(act==='golink'){markRead(el.dataset.url)}
+ else if(act==='jump'){
+   tagFilter='全部';favOnly=false;render();
+   const card=document.getElementById('item'+arg);
+   if(card){card.classList.add('open');const ex=card.querySelector('.expand');if(ex)ex.textContent='收起 ∧';
+     markRead(card.dataset.url);card.scrollIntoView({behavior:'smooth',block:'start'})}
+ }
+});
+function applyTheme(light){
+ document.body.classList.toggle('light',light);
+ document.getElementById('fabTheme').textContent=light?'🌙':'☀️';
+}
+try{applyTheme(localStorage.getItem('mlp-theme')==='light')}catch(e){applyTheme(false)}
+document.getElementById('fabTheme').addEventListener('click',()=>{
+ const light=!document.body.classList.contains('light');applyTheme(light);
+ try{localStorage.setItem('mlp-theme',light?'light':'dark')}catch(e){}
+});
+document.getElementById('topBtn').addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'}));
+addEventListener('scroll',()=>{
+ const h=document.documentElement;
+ document.getElementById('prog').style.width=(h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight)*100)+'%';
+ document.getElementById('topBtn').style.display=h.scrollTop>600?'flex':'none';
+});
+loadData(false);
 </script></body></html>
