@@ -294,7 +294,7 @@ function maneHTML(){
 }
 function toolbarHTML(cats){
  let h='<div class="toolbar">'
-  +'<button class="tool'+(tagFilter!=='全部'?' on':'')+'" data-act="tagpanel">≣ 标签筛选 '+(tagPanelOpen?'⌃':'⌄')+'</button>'
+  +'<button class="tool'+(tagFilter!=='全部'?' on':'')+'" data-act="tagpanel">≣ 标签筛选 '+'<span class="chev'+(tagPanelOpen?' up':'')+'"></span>'+'</button>'
   +'<button class="tool'+(favOnly?' on':'')+'" data-act="fav">☆ 收藏</button>'
   +'<div class="seg"><button class="'+(dense?'on':'')+'" data-act="dense" data-arg="1">≣ 快读</button>'
   +'<button class="'+(dense?'':'on')+'" data-act="dense" data-arg="0">▦ 图文</button></div></div>';
