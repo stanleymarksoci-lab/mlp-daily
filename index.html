@@ -78,7 +78,7 @@ body.light .tabs{background:#fff}
 
 /* toolbar */
 .toolbar{position:sticky;top:0;z-index:30;display:flex;gap:9px;padding:12px 0 10px;margin-top:6px;
- background:linear-gradient(var(--bg) 82%,transparent)}
+ background:var(--bg)}
 .tool{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:11px 16px;font-size:15px;font-weight:700;display:inline-flex;align-items:center;gap:7px;white-space:nowrap;transition:.15s}
 .tool.on{color:var(--pink);border-color:var(--pink)}
 .seg{margin-left:auto;display:flex;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px;gap:2px}
@@ -94,7 +94,7 @@ body.light .seg button.on{background:var(--pink);color:#fff}
 .filter-note button{border:none;background:none;color:var(--pink);font-weight:700;font-size:13.5px;padding:0}
 
 /* news cards */
-.card{background:var(--card);border:1px solid var(--line);border-radius:24px;overflow:hidden;margin-bottom:18px;box-shadow:var(--shadow);scroll-margin-top:76px}
+.card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:24px;overflow:hidden;margin-bottom:18px;box-shadow:var(--shadow);scroll-margin-top:76px}
 .card .cover{position:relative}
 .card .cover img{width:100%;aspect-ratio:16/9.5;object-fit:cover;display:block;background:var(--card2)}
 .tags{position:absolute;top:14px;left:14px;right:14px;display:flex;flex-wrap:wrap;gap:7px}
