@@ -227,8 +227,8 @@ button:active,.btn:active,.tool:active,.chip:active,.golink:active{transform:sca
 .tagpanel{display:grid;grid-template-rows:0fr;opacity:0;padding-top:0;padding-bottom:0;margin-bottom:0;border-width:0;transition:grid-template-rows .28s cubic-bezier(.4,0,.2,1),opacity .3s ease,padding .28s ease,margin .28s ease}
 .tagpanel.open{display:grid;grid-template-rows:1fr;opacity:1;padding-top:14px;padding-bottom:14px;margin-bottom:12px;border-width:1px}
 .tagpanel>.chiprow{overflow:hidden;min-height:0}
-.toc{display:grid;grid-template-rows:1fr;transition:grid-template-rows .28s cubic-bezier(.4,0,.2,1),opacity .3s ease;opacity:1}
-.toccard.closed .toc{display:grid;grid-template-rows:0fr;opacity:0}
+.toc{max-height:1400px;overflow:hidden;transition:max-height .35s cubic-bezier(.4,0,.2,1),opacity .3s ease;opacity:1}
+.toccard.closed .toc{max-height:0;opacity:0}
 .toc>li{overflow:hidden}
 .extra{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .28s cubic-bezier(.4,0,.2,1),opacity .3s ease}
 .card.open .extra{grid-template-rows:1fr;opacity:1}
