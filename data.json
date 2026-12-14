@@ -197,6 +197,23 @@
     "sourceDate": "2026-12-07",
     "origTitle": "Netflix Is Adding 6 New Kids Games in 2027",
     "image": "img/3-13.jpg"
+   },
+   {
+    "category": "联动活动·国内",
+    "tag": "联动活动",
+    "subtag": "舞台剧",
+    "region": "国内",
+    "section": "联动合作",
+    "title": "开心麻花小马舞台剧《友谊音浪》明年1月首演",
+    "summary": "开心麻花官方授权舞台剧《小马宝莉：友谊音浪》将于2027年1月16日至17日在北京地质礼堂首演，12月11日已开票。剧情与小马国女孩设定相关，卡司与后续巡演城市尚未公布。",
+    "url": "https://www.equestriacn.com/2026/12/happy-mahua-will-stage-a-new-pony-play-next-year.html",
+    "source": "equestriacn.com",
+    "sourceDate": "2026-12-10",
+    "origTitle": "【12月10日更新】开心麻花新小马舞台剧将在明年首演",
+    "image": "img/3-14.jpg",
+    "place": "北京 · 地质礼堂",
+    "time": "2027年1月16日–17日",
+    "eventDate": "2027-01-16"
    }
   ]
  },
@@ -205,7 +222,7 @@
    "no": 3,
    "date": "2026-12-14",
    "headline": "澳门上葡京预告小马主题，卡游新卡将至",
-   "count": 13,
+   "count": 14,
    "categories": [
     "联动活动·国内",
     "官方玩具·国外",
