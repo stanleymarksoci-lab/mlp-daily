@@ -445,7 +445,7 @@ function renderDaily(){
   +'<div class="hc-head">'+esc(i.headline)+'</div>'
   +'<p class="hc-intro"><b>本期导读 ·</b>'+esc(i.intro)+'</p>'
   +'<div class="hc-stats">共 '+items.length+' 条 · 约 '+mins+' 分钟 · <span class="readcount">已读 '+readN+'/'+items.length+'</span></div></section>';
- h+='<div class="actions">
+ h+='<div class="actions">'
   +'<button class="btn" data-act="copy">'+IC.copy+'复制本期</button>'
   +(ponyCount?'<button class="btn pill" data-act="pony">'+IC.pin+'线下马展 '+ponyCount+'</button>':'')
   +'</div>';
