@@ -379,12 +379,13 @@ function cardHTML(x,opts){
  const place=x.place||x.location||'',time=x.time||x.when||'';
  const starred=stars.has(x.url);
  let h='<article style="animation-delay:'+Math.min((opts.idx||0)*45,270)+'ms" class="card'+(lead?' lead':'')+(open?' open':'')+'" id="'+(opts.id||'')+'" data-url="'+esc(x.url)+'">';
- const cover=x.image||'img/fallback-rainbow.jpg';
- h+='<div class="cover"><img src="'+esc(cover)+'" loading="lazy" alt="">';
- h+=lead?'<span class="lead-badge">头条</span>':tagsHTML(x,false);
- h+='</div>';
+ if(x.image){
+  h+='<div class="cover"><img src="'+esc(x.image)+'" loading="lazy" alt="">';
+  h+=lead?'<span class="lead-badge">头条</span>':tagsHTML(x,false);
+  h+='</div>';
+ }
  h+='<div class="body">';
- if(lead)h+=tagsHTML(x,true);
+ if(lead||!x.image)h+=tagsHTML(x,true);
  h+='<div class="src">'+esc(x.source||'')+(date?' <span class="dt">· '+esc(date)+'</span>':'')+'</div>';
  h+='<h3><a href="'+esc(x.url)+'" target="_blank" rel="noopener">'+esc(x.title)+'</a></h3>';
  h+='<p class="sum">'+esc(x.summary)+'</p>';
