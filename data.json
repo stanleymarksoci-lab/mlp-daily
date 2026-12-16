@@ -3,8 +3,8 @@
  "latest": {
   "no": 5,
   "date": "2026-12-16",
-  "headline": "明日方舟联动预告发布，露娜日与多地聚会将至",
-  "intro": "本期所记，兼及联动、官方、马展与同人：明日方舟国际服联动预告发布，明日开启；官方暖炉节倒数进入第二日，漫画合订本第三卷开启预订；纽约、英国与亚特兰大三地线下活动各有新讯，露娜公主日定于冬至，同人绘画与漫画亦有新作。",
+  "headline": "明日方舟联动预告发布，露娜日定于冬至",
+  "intro": "本期所记，兼及联动、官方、社区与同人：明日方舟国际服联动预告发布，明日开启；官方暖炉节倒数进入第二日，漫画合订本第三卷开启预订；露娜公主日定于冬至，亚特兰大主题早午餐定于元旦次日，同人音乐、同人文与绘画亦有新作。",
   "items": [
    {
     "category": "联动活动·国外",
@@ -53,8 +53,8 @@
     "image": "img/5-3.jpg"
    },
    {
-    "category": "官方图书·国外",
-    "tag": "官方图书",
+    "category": "官方漫画·国外",
+    "tag": "官方漫画",
     "subtag": "拼读故事",
     "region": "overseas",
     "section": "official",
@@ -67,13 +67,13 @@
     "image": ""
    },
    {
-    "category": "官方游戏·国外",
-    "tag": "官方游戏",
-    "subtag": "限时活动",
+    "category": "社区资讯·国外",
+    "tag": "社区资讯",
+    "subtag": "手游活动",
     "region": "online",
-    "section": "official",
+    "section": "community",
     "title": "小马手游盖茨比式活动12月18日开启",
-    "summary": "官方手游《My Little Pony: Magic Princess》11.6版本中的限时故事活动「The Great Dashby」将于12月18日至28日举行：崔克西遇见华丽的云宝·黛西比，玩家需筹备派对并帮助她与柔柔重归于好；同期亦有暖炉节季节商店。",
+    "summary": "官方手游《My Little Pony: Magic Princess》11.6版本中的限时故事活动「The Great Dashby」将于12月18日至28日举行，距今仅两日，故于本期收录：崔克西遇见华丽的云宝·黛西比，玩家需筹备派对并帮助她与柔柔重归于好；同期亦有暖炉节季节商店。",
     "url": "https://apps.apple.com/ye/app/my-little-pony-magic-princess/id533173905",
     "source": "apps.apple.com",
     "sourceDate": "2026-12-01",
@@ -98,54 +98,6 @@
     "image": "img/5-6.jpg"
    },
    {
-    "category": "官方玩具·国内",
-    "tag": "官方玩具",
-    "subtag": "亚克力挂件",
-    "region": "domestic",
-    "section": "merch",
-    "title": "卡游亚克力百变挂件繁梦版第一弹上线",
-    "summary": "卡游潮玩于12月12日宣布，《小马宝莉》亚克力百变挂件繁梦版第一弹上线卡游抽卡机与卡游潮玩GO，全套18款，含9款花愿款与9款隐藏款，隐藏款采用欧式金边相框设计，可在冰箱贴与挂件形态间切换，底座附定制印面印章玩法。",
-    "url": "https://www.sina.cn/news/detail/5375248616129796.html",
-    "source": "sina.cn",
-    "sourceDate": "2026-12-12",
-    "origTitle": "小马宝莉亚克力百变挂件繁梦版第1弹",
-    "image": ""
-   },
-   {
-    "category": "线下马展·国外",
-    "tag": "线下马展",
-    "subtag": "十二月聚会",
-    "region": "overseas",
-    "section": "convention",
-    "title": "纽约马迷组织公布十二月线下聚会",
-    "summary": "美国 Bronies-NYC 于12月15日宣布，十二月在纽约市与新泽西一带安排了新的马迷线下聚会，具体场次与地点见其 Meetup 页面。",
-    "url": "https://bsky.app/profile/broniesnyc.bsky.social/post/3n4qefxpeus2f",
-    "source": "bsky.app",
-    "sourceDate": "2026-12-15",
-    "origTitle": "Bronies-NYC December meetups",
-    "image": "img/5-8.jpg",
-    "place": "美国纽约市及新泽西一带",
-    "time": "2026年12月，具体场次见主办方页面",
-    "eventDate": null
-   },
-   {
-    "category": "线下马展·国外",
-    "tag": "线下马展",
-    "subtag": "圣诞订购",
-    "region": "overseas",
-    "section": "convention",
-    "title": "UK PonyCon提醒圣诞前送达订购截止12月18日",
-    "summary": "英国马展 UK PonyCon 官网近日提醒，其商店订单如需在圣诞节前送达，须于12月18日前下单；该展2026年一届已于10月30日至11月1日在莱斯特举行，慈善拍卖报告此前已公布。",
-    "url": "https://www.ukponycon.co.uk/",
-    "source": "ukponycon.co.uk",
-    "sourceDate": "2026-12-15",
-    "origTitle": "Order by 18th December for delivery before Christmas",
-    "image": "img/5-9.jpg",
-    "place": "英国莱斯特（2026年一届会场）",
-    "time": "圣诞前送达订购截止12月18日",
-    "eventDate": "2026-12-18"
-   },
-   {
     "category": "线下马展·国外",
     "tag": "线下马展",
     "subtag": "主题早午餐",
@@ -157,7 +109,7 @@
     "source": "tickets.citywinery.com",
     "sourceDate": "2026-12-16",
     "origTitle": "My Little Pony Drag Brunch",
-    "image": "img/5-10.jpg",
+    "image": "img/5-7.jpg",
     "place": "美国亚特兰大 City Winery Atlanta，650 North Ave NE",
     "time": "2027年1月2日12时30分",
     "eventDate": "2027-01-02"
@@ -174,24 +126,10 @@
     "source": "equestriadaily.com",
     "sourceDate": "2026-12-15",
     "origTitle": "Princess Luna Day Arrives December 21st!",
-    "image": "img/5-11.jpg",
+    "image": "img/5-8.jpg",
     "place": "线上（Equestria Daily）",
     "time": "2026年12月21日",
     "eventDate": "2026-12-21"
-   },
-   {
-    "category": "社区资讯·国外",
-    "tag": "社区资讯",
-    "subtag": "晚间讨论",
-    "region": "online",
-    "section": "community",
-    "title": "EQD晚间讨论以香蕉装塞拉斯蒂娅画作开篇",
-    "summary": "Equestria Daily 于12月15日的晚间讨论帖以一幅身着香蕉装的塞拉斯蒂娅同人画作开篇，编辑以香蕉的玩笑引出当晚的话题。",
-    "url": "https://www.equestriadaily.com/2026/12/nightly-discussion-4481.html",
-    "source": "equestriadaily.com",
-    "sourceDate": "2026-12-15",
-    "origTitle": "Nightly Discussion #4481",
-    "image": "img/5-12.jpg"
    },
    {
     "category": "同人绘画·国外",
@@ -205,7 +143,7 @@
     "source": "equestriadaily.com",
     "sourceDate": "2026-12-15",
     "origTitle": "Drawfriend Stuff (Pony Art Gallery) #5664",
-    "image": "img/5-13.jpg"
+    "image": "img/5-9.jpg"
    },
    {
     "category": "同人绘画·国外",
@@ -224,20 +162,6 @@
    {
     "category": "同人绘画·国外",
     "tag": "同人绘画",
-    "subtag": "委托作品",
-    "region": "online",
-    "section": "fan",
-    "title": "画师Slush Pony发布新的委托插画",
-    "summary": "画师 Slush Pony 于12月15日在 Bluesky 发布一幅为 shimshamsimp 绘制的委托插画。",
-    "url": "https://bsky.app/profile/slushpony.bsky.social/post/3n4q4yeybes26",
-    "source": "bsky.app",
-    "sourceDate": "2026-12-15",
-    "origTitle": "Illustration commission by Slush Pony",
-    "image": "img/5-15.jpg"
-   },
-   {
-    "category": "同人绘画·国外",
-    "tag": "同人绘画",
     "subtag": "珍奇",
     "region": "online",
     "section": "fan",
@@ -247,39 +171,11 @@
     "source": "bsky.app",
     "sourceDate": "2026-12-15",
     "origTitle": "Beatnik Rarity by MushrooomBoy",
-    "image": "img/5-16.jpg"
+    "image": "img/5-11.jpg"
    },
    {
-    "category": "同人漫画·国外",
-    "tag": "同人漫画",
-    "subtag": "封面预告",
-    "region": "online",
-    "section": "fan",
-    "title": "同人作品Crusaders封面完成并放出预览",
-    "summary": "同人作品《MLP: Crusaders》作者于12月15日表示，学期末事务繁忙之下更新有所延迟，但封面已经完成，并放出了一角预览图。",
-    "url": "https://bsky.app/profile/crusadersfic.bsky.social/post/3n4oc43t6ec2y",
-    "source": "bsky.app",
-    "sourceDate": "2026-12-15",
-    "origTitle": "MLP: Crusaders cover sneak peek",
-    "image": "img/5-17.jpg"
-   },
-   {
-    "category": "同人漫画·国外",
-    "tag": "同人漫画",
-    "subtag": "制作进展",
-    "region": "online",
-    "section": "fan",
-    "title": "同人漫画Magical Harmonics下一页制作中",
-    "summary": "同人漫画《Magical Harmonics》作者 Furufoo 于12月15日表示，正在为下一页寻找小马亲吻画面的参考图，并请读者私信分享收藏的作品，此为该漫画的最新制作进展。",
-    "url": "https://bsky.app/profile/furufoo.art/post/3n4puoababs2a",
-    "source": "bsky.app",
-    "sourceDate": "2026-12-15",
-    "origTitle": "Magical Harmonics next page reference request",
-    "image": ""
-   },
-   {
-    "category": "同人视频·国外",
-    "tag": "同人视频",
+    "category": "社区资讯·国外",
+    "tag": "社区资讯",
     "subtag": "节日戏仿",
     "region": "online",
     "section": "fan",
@@ -289,6 +185,37 @@
     "source": "instagram.com",
     "sourceDate": "2026-12-15",
     "origTitle": "Meet the cast of ponymas",
+    "image": "",
+    "place": "线上公布，演出地点见主办方页面",
+    "time": "2026年12月26日",
+    "eventDate": "2026-12-26"
+   },
+   {
+    "category": "社区资讯·国外",
+    "tag": "社区资讯",
+    "subtag": "同人音乐",
+    "region": "online",
+    "section": "fan",
+    "title": "Vylet Pony新曲No Matter What发布",
+    "summary": "同人音乐人 Vylet Pony 于近日发布新曲《No Matter What (2026)》，由 Sylver Stripe、NekoSnicker 与 Dexter Daybreaker 共同参与，封面画作由 nanoyeen 绘制，作品已在 YouTube 上线。",
+    "url": "https://www.youtube.com/watch?v=I-c7P6vslhQ",
+    "source": "youtube.com",
+    "sourceDate": "2026-12-14",
+    "origTitle": "No Matter What (2026) [ft. Sylver Stripe, NekoSnicker, & Dexter Daybreaker]",
+    "image": ""
+   },
+   {
+    "category": "同人文·国外",
+    "tag": "同人文",
+    "subtag": "新章更新",
+    "region": "online",
+    "section": "fan",
+    "title": "同人文Thousand-Year Reign更新第二幕倒数第二章",
+    "summary": "同人文《Thousand-Year Reign》于12月15日更新第二幕倒数第二章「They Both Reached for the Gun」，作者称此为2026年的最后一次更新。故事讲述一只幻形灵在长眠后醒来，面对一个熟悉而又陌生的小马国。",
+    "url": "https://www.fimfiction.net/story/572023/26/thousand-year-reign/act-ii-chapter-seven-they-both-reached-for-the-gun",
+    "source": "fimfiction.net",
+    "sourceDate": "2026-12-15",
+    "origTitle": "Thousand-Year Reign — Act II Chapter Seven: They Both Reached for the Gun",
     "image": ""
    },
    {
@@ -303,7 +230,7 @@
     "source": "instagram.com",
     "sourceDate": "2026-12-14",
     "origTitle": "My Little Pony months carousel",
-    "image": "img/5-20.jpg"
+    "image": "img/5-15.jpg"
    }
   ]
  },
@@ -311,23 +238,19 @@
   {
    "no": 5,
    "date": "2026-12-16",
-   "headline": "明日方舟联动预告发布，露娜日与多地聚会将至",
-   "count": 20,
+   "headline": "明日方舟联动预告发布，露娜日定于冬至",
+   "count": 15,
    "categories": [
-    "同人漫画·国外",
+    "同人文·国外",
     "同人绘画·国外",
-    "同人视频·国外",
     "官方动画·国外",
-    "官方图书·国外",
-    "官方游戏·国外",
     "官方漫画·国外",
-    "官方玩具·国内",
     "官方玩具·国外",
     "社区资讯·国外",
     "线下马展·国外",
     "联动活动·国外"
    ],
-   "pony": 3
+   "pony": 1
   },
   {
    "no": 4,
