@@ -297,7 +297,7 @@ button:active,.btn:active,.tool:active,.chip:active,.golink:active{transform:sca
 <div id="toast"></div>
 <script>
 let INDEX=[],CACHE={},view='daily',curIssue=0,curTag='全部',query='',dense=false,animNext=true,loadingAll=false;
-let tagFilter='全部',favOnly=false,tagPanelOpen=false,tocOpen=true;
+let tagFilter='全部',favOnly=false,tagPanelOpen=false,tocOpen=true,archShown=12;
 let stars=new Set(JSON.parse(localStorage.getItem('mlp-stars')||'[]'));
 let readSet=new Set(JSON.parse(localStorage.getItem('mlp-read')||'[]'));
 const PRESET=['全部','官方动画','官方漫画·国内','官方漫画·国外','官方玩具','联动活动·国内','联动活动·国外','线下马展·国内','线下马展·国外','社区资讯·国内','社区资讯·国外','同人漫画·国内','同人漫画·国外','同人绘画·国内','同人绘画·国外','同人文','同人游戏'];
@@ -475,7 +475,8 @@ function renderDaily(){
  h+=maneHTML()+'<p class="blessing">愿友谊常伴左右，明日再会。</p>';
  h+='<div class="arch-head"><h2>'+IC.box+'馆藏目录 · 共 '+INDEX.length+' 期</h2>'
   +'<button class="btn" data-act="go" data-arg="arch">'+IC.arch+'档案馆</button></div>';
- h+='<div class="issues-grid">'+INDEX.map((x,n)=>issueRow(x,n)).join('')+'</div>';
+ h+='<div class="issues-grid">'+INDEX.slice(0,6).map((x,n)=>issueRow(x,n)).join('')+'</div>';
+ if(INDEX.length>6)h+='<div style="text-align:center;margin:14px 0"><button class="btn" data-act="go" data-arg="arch">查看全部 '+INDEX.length+' 期</button></div>';
  return h;
 }
 function renderCats(){
@@ -504,12 +505,13 @@ function renderArch(){
  let h='<section class="panel"><h2>'+IC.arch+'档案馆</h2><p class="sum">历期日报在此归档，按年月整理。点任意一期即可翻阅。</p>'
   +'<div class="stats"><div><b>'+INDEX.length+'</b>期日报</div><div><b>'+total+'</b>条消息</div><div><b>'+cats+'</b>个分类</div></div></section>';
  let last='';h+='<div class="issues-grid">';
- INDEX.forEach((x,n)=>{
+ INDEX.slice(0,archShown).forEach((x,n)=>{
    const ym=x.date.slice(0,7);
    if(ym!==last){h+='<h3 class="ym">'+ym.replace('-',' 年 ')+' 月</h3>';last=ym}
    h+=issueRow(x,n);
  });
  h+='</div>';
+ if(archShown<INDEX.length)h+='<div style="text-align:center;margin:14px 0"><button class="btn" data-act="archmore">加载更多往期（已显示 '+Math.min(archShown,INDEX.length)+' / '+INDEX.length+' 期）</button></div>';
  h+=maneHTML()+'<p class="blessing">愿友谊常伴左右，明日再会。</p>';
  return h;
 }
@@ -562,6 +564,7 @@ document.addEventListener('click',e=>{
  else if(act==='dense'){dense=arg==='1';render()}
  else if(act==='clearfilter'){tagFilter='全部';favOnly=false;render()}
  else if(act==='toc'){tocOpen=!tocOpen;const c=el.querySelector('.chev');if(c)c.classList.toggle('up',tocOpen);el.closest('.toccard').classList.toggle('closed',!tocOpen)}
+ else if(act==='archmore'){archShown+=12;render()}
  else if(act==='pony'){view='cats';curTag='线下马展';tagFilter='全部';animNext=true;render();scrollTo({top:0,behavior:'smooth'})}
  else if(act==='copy'){copyIssue()}
  else if(act==='refresh'){loadData(true)}
